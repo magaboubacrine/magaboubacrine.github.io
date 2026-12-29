@@ -139,6 +139,7 @@ const translations = {
   "Voir la matrice de transition": "View the transition matrix",
   "Chaque ligne indique l’état actuel, chaque colonne l’état suivant ; les probabilités d’une ligne totalisent 100 %.": "Each row is the current state, each column the next state; each row sums to 100%.",
   "Matrice de transition": "Transition matrix",
+  "Chaînes de Markov": "Markov chains",
   "Optimisation & hasard": "Optimisation & randomness",
   "Diffusions & systèmes de particules": "Diffusions & particle systems",
   "03 / DIFFUSION": "03 / DIFFUSION",
@@ -374,101 +375,6 @@ for (const card of document.querySelectorAll('[data-simulation="gradient"], [dat
     updateButton();
   }
 
-  for (const card of document.querySelectorAll('[data-simulation="langevin"], [data-simulation="chaos"], [data-simulation="ergodic"]')) {
-    const kind = card.dataset.simulation;
-    const play = card.querySelector(".lab-play");
-    const reset = card.querySelector(".lab-reset");
-    const step = card.querySelector(".lab-step");
-    const lines = [...card.querySelectorAll(".lab-series")];
-    const countSelect = card.querySelector(".lab-select");
-    const dt = 0.05;
-    const maxSteps = 100;
-    let particles;
-    let limits;
-    let series;
-    let iteration;
-    let timer = null;
-
-    function updateButton() {
-      play.textContent = timer === null ? (document.documentElement.lang === "en" ? "Start" : "Démarrer") : "Pause";
-      play.setAttribute("aria-pressed", String(timer !== null));
-    }
-
-    function pause() {
-      if (timer !== null) clearInterval(timer);
-      timer = null;
-      updateButton();
-    }
-
-    function addPoint(line, value, mapY) {
-      const y = Math.max(15, Math.min(160, mapY(value)));
-      series[line].push(`${20 + 360 * iteration / maxSteps},${y}`);
-    }
-
-    function draw() {
-      const mean = particles.reduce((sum, value) => sum + value, 0) / particles.length;
-      const variance = particles.reduce((sum, value) => sum + (value - mean) ** 2, 0) / particles.length;
-      if (kind === "langevin") {
-        for (let i = 0; i < 3; i += 1) addPoint(i, particles[i], (value) => 110 - 30 * value);
-        addPoint(3, mean, (value) => 110 - 30 * value);
-        card.querySelector(".lab-mean").textContent = mean.toFixed(2);
-      } else if (kind === "chaos") {
-        const error = Math.sqrt(particles.reduce((sum, value, i) => sum + (value - limits[i]) ** 2, 0) / particles.length);
-        addPoint(0, error, (value) => 150 - 130 * value / 0.8);
-        card.querySelector(".lab-error").textContent = error.toFixed(3);
-      } else {
-        addPoint(0, mean, (value) => 150 - 60 * value);
-        addPoint(1, variance, (value) => 150 - 60 * value);
-        card.querySelector(".lab-mean").textContent = mean.toFixed(2);
-        card.querySelector(".lab-variance").textContent = variance.toFixed(2);
-      }
-      lines.forEach((line, i) => line.setAttribute("points", series[i].join(" ")));
-      step.textContent = String(iteration);
-    }
-
-    function resetSimulation() {
-      pause();
-      const count = kind === "chaos" ? Number(countSelect.value) : kind === "ergodic" ? 300 : 40;
-      particles = Array(count).fill(2);
-      limits = Array(count).fill(2);
-      series = lines.map(() => []);
-      iteration = 0;
-      draw();
-    }
-
-    function advance() {
-      const mean = particles.reduce((sum, value) => sum + value, 0) / particles.length;
-      const limitMean = 2 * (1 - dt) ** iteration;
-      particles = particles.map((value, i) => {
-        const u = 1 - Math.random();
-        const noise = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()) * Math.sqrt(2 * dt);
-        if (kind === "chaos") limits[i] += (-2 * limits[i] + limitMean) * dt + noise;
-        return value + (-2 * value + mean) * dt + noise;
-      });
-      iteration += 1;
-      draw();
-      if (iteration >= maxSteps) pause();
-    }
-
-    play.addEventListener("click", () => {
-      if (timer !== null) {
-        pause();
-        return;
-      }
-      if (iteration >= maxSteps) resetSimulation();
-      timer = setInterval(advance, 100);
-      updateButton();
-    });
-    reset.addEventListener("click", resetSimulation);
-    if (countSelect) countSelect.addEventListener("change", resetSimulation);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) pause();
-    });
-    window.addEventListener("portfolio-languagechange", updateButton);
-    play.disabled = false;
-    reset.disabled = false;
-    resetSimulation();
-  }
 
   function resetSimulation() {
     pause();
@@ -508,4 +414,100 @@ for (const card of document.querySelectorAll('[data-simulation="gradient"], [dat
   reset.disabled = false;
   draw();
   updateButton();
+}
+
+for (const card of document.querySelectorAll('[data-simulation="langevin"], [data-simulation="chaos"], [data-simulation="ergodic"]')) {
+  const kind = card.dataset.simulation;
+  const play = card.querySelector(".lab-play");
+  const reset = card.querySelector(".lab-reset");
+  const step = card.querySelector(".lab-step");
+  const lines = [...card.querySelectorAll(".lab-series")];
+  const countSelect = card.querySelector(".lab-select");
+  const dt = 0.05;
+  const maxSteps = 100;
+  let particles;
+  let limits;
+  let series;
+  let iteration;
+  let timer = null;
+
+  function updateButton() {
+    play.textContent = timer === null ? (document.documentElement.lang === "en" ? "Start" : "Démarrer") : "Pause";
+    play.setAttribute("aria-pressed", String(timer !== null));
+  }
+
+  function pause() {
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+    updateButton();
+  }
+
+  function addPoint(line, value, mapY) {
+    const y = Math.max(15, Math.min(160, mapY(value)));
+    series[line].push(`${20 + 360 * iteration / maxSteps},${y}`);
+  }
+
+  function draw() {
+    const mean = particles.reduce((sum, value) => sum + value, 0) / particles.length;
+    const variance = particles.reduce((sum, value) => sum + (value - mean) ** 2, 0) / particles.length;
+    if (kind === "langevin") {
+      for (let i = 0; i < 3; i += 1) addPoint(i, particles[i], (value) => 110 - 30 * value);
+      addPoint(3, mean, (value) => 110 - 30 * value);
+      card.querySelector(".lab-mean").textContent = mean.toFixed(2);
+    } else if (kind === "chaos") {
+      const error = Math.sqrt(particles.reduce((sum, value, i) => sum + (value - limits[i]) ** 2, 0) / particles.length);
+      addPoint(0, error, (value) => 150 - 130 * value / 0.8);
+      card.querySelector(".lab-error").textContent = error.toFixed(3);
+    } else {
+      addPoint(0, mean, (value) => 150 - 60 * value);
+      addPoint(1, variance, (value) => 150 - 60 * value);
+      card.querySelector(".lab-mean").textContent = mean.toFixed(2);
+      card.querySelector(".lab-variance").textContent = variance.toFixed(2);
+    }
+    lines.forEach((line, i) => line.setAttribute("points", series[i].join(" ")));
+    step.textContent = String(iteration);
+  }
+
+  function resetSimulation() {
+    pause();
+    const count = kind === "chaos" ? Number(countSelect.value) : kind === "ergodic" ? 300 : 40;
+    particles = Array(count).fill(2);
+    limits = Array(count).fill(2);
+    series = lines.map(() => []);
+    iteration = 0;
+    draw();
+  }
+
+  function advance() {
+    const mean = particles.reduce((sum, value) => sum + value, 0) / particles.length;
+    const limitMean = 2 * (1 - dt) ** iteration;
+    particles = particles.map((value, i) => {
+      const u = 1 - Math.random();
+      const noise = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()) * Math.sqrt(2 * dt);
+      if (kind === "chaos") limits[i] += (-2 * limits[i] + limitMean) * dt + noise;
+      return value + (-2 * value + mean) * dt + noise;
+    });
+    iteration += 1;
+    draw();
+    if (iteration >= maxSteps) pause();
+  }
+
+  play.addEventListener("click", () => {
+    if (timer !== null) {
+      pause();
+      return;
+    }
+    if (iteration >= maxSteps) resetSimulation();
+    timer = setInterval(advance, 100);
+    updateButton();
+  });
+  reset.addEventListener("click", resetSimulation);
+  if (countSelect) countSelect.addEventListener("change", resetSimulation);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+  });
+  window.addEventListener("portfolio-languagechange", updateButton);
+  play.disabled = false;
+  reset.disabled = false;
+  resetSimulation();
 }

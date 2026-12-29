@@ -158,7 +158,7 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .lab-controls button:disabled { opacity: .5; cursor: not-allowed; }
 .lab-controls > span { margin-left: auto; color: #58697f; font: 10px var(--mono); }
 .lab-noscript { margin-top: 20px; color: #58697f; }
-.markov-lab { margin-top: 65px; padding: 32px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; }
+.markov-lab { padding: 32px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; }
 .markov-lab h2 { font-size: clamp(26px, 3vw, 36px); }
 .markov-lab > p:not(.eyebrow) { margin: 14px 0; color: #52657a; font-size: 12px; }
 .markov-selectors { display: flex; flex-wrap: wrap; gap: 16px 25px; margin: 22px 0; }
