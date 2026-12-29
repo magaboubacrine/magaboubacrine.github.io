@@ -20,3 +20,5 @@ Puis consultez <http://localhost:8000>.
 - `assets/mohamed-alfaki.jpg` — portrait de profil
 
 Les profils, affiliations et références de publications sont renseignés à partir des CV fournis. L’adresse email et le numéro de téléphone sont volontairement omis.
+
+Le site est disponible en français et en anglais ; utilisez le bouton EN/FR dans l’en-tête pour changer de langue.
