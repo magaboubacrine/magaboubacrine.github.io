@@ -24,4 +24,4 @@ Les profils, affiliations et références de publications sont renseignés à pa
 
 Le site est disponible en français et en anglais ; utilisez le bouton EN/FR dans l’en-tête pour changer de langue.
 
-La rubrique « Laboratoire interactif » propose deux simulations pédagogiques, lancées à la demande : une descente de gradient sur une fonction quadratique et une trajectoire brownienne discrétisée.
+La rubrique « Laboratoire interactif » propose des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. Les processus stochastiques sont discrétisés par Euler–Maruyama ; le couplage réutilise le même bruit pour chaque paire de particules.

@@ -124,6 +124,7 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .lab-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
 .lab-heading > p { max-width: 370px; margin: 0; color: #58697f; font-size: 12px; }
 .lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lab-grid-extra { margin-top: 18px; }
 .lab-card { padding: 26px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; box-shadow: 0 8px 30px rgba(17, 47, 76, .05); }
 .lab-number { color: #337d97; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
 .lab-card h3 { margin: 15px 0 8px; font-size: 17px; }
@@ -134,6 +135,16 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .lab-curve { fill: none; stroke: #789bc0; stroke-width: 2; }
 .lab-trail { fill: none; stroke: #66d5e8; stroke-width: 2; stroke-linejoin: round; }
 .lab-point { fill: #f3cb78; stroke: #fff; stroke-width: 2; }
+.lab-series { fill: none; stroke: #66d5e8; stroke-width: 2; stroke-linejoin: round; }
+.lab-series-muted { stroke: #8ebcff; stroke-width: 1.2; opacity: .7; }
+.lab-series-gold { stroke: #f3cb78; stroke-width: 2; }
+.lab-reference { fill: none; stroke: #9ab0c5; stroke-width: 1; stroke-dasharray: 4 4; }
+.lab-card > .lab-formula, .lab-card > .lab-metric { min-height: 0; margin: 8px 0; color: #35566d; font-size: 11px; }
+.lab-card > .lab-caption { min-height: 0; margin: 8px 0 14px; color: #58697f; font-size: 10px; }
+.lab-formula { font-family: var(--mono); overflow-wrap: anywhere; }
+.lab-select-label, .lab-select { color: #35566d; font-size: 11px; }
+.lab-select { margin-left: 8px; padding: 5px 8px; border: 1px solid #aebfce; border-radius: 4px; background: #fff; }
+.lab-note { margin: 20px 0 0; color: #58697f; font-size: 11px; }
 .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .lab-controls button { min-height: 38px; padding: 0 13px; border: 1px solid #236e84; border-radius: 4px; background: #176f86; color: #fff; font: 700 11px var(--font); cursor: pointer; }
 .lab-controls button:hover, .lab-controls button:focus-visible { background: #0d5265; }

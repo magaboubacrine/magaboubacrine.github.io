@@ -122,6 +122,33 @@ const translations = {
   "Laboratoire interactif": "Interactive lab",
   "Les maths en mouvement.": "Mathematics in motion.",
   "Deux simulations pédagogiques simplifiées pour explorer l’optimisation et l’aléatoire. Lancez-les à votre rythme.": "Two simplified educational simulations to explore optimisation and randomness. Start them at your own pace.",
+  "Des simulations pédagogiques simplifiées pour explorer l’optimisation et les systèmes stochastiques. Lancez-les à votre rythme.": "Simplified educational simulations to explore optimisation and stochastic systems. Start them at your own pace.",
+  "Descente de gradient : chaîne du froid": "Gradient descent: cold chain",
+  "Réglage fictif d’une température u (°C) : le coût C(u) = (u − 2)² + (u − 6)² équilibre qualité (cible 2 °C) et économie d’énergie (cible 6 °C). Départ : 7,4 °C ; pas de gradient : 0,1. Exemple pédagogique, pas une consigne sanitaire.": "A fictional temperature setting u (°C): the cost C(u) = (u − 2)² + (u − 6)² balances quality (target 2 °C) and energy savings (target 6 °C). Start: 7.4 °C; gradient step: 0.1. Educational example, not health guidance.",
+  "Coût fictif de réglage thermique et progression vers son minimum": "Fictional temperature-setting cost and progress towards its minimum",
+  "Réglage (°C) :": "Setting (°C):",
+  "· Coût :": "· Cost:",
+  "03 / CHAMP MOYEN": "03 / MEAN FIELD",
+  "Langevin en champ moyen": "Mean-field Langevin dynamics",
+  "Des capteurs fictifs s’ajustent vers une référence zéro et la moyenne du groupe, malgré un bruit individuel. Bleu : trois trajectoires ; or : moyenne empirique. Pas Δt = 0,05.": "Fictional sensors adjust towards a zero reference and the group mean, despite individual noise. Blue: three trajectories; gold: empirical mean. Step Δt = 0.05.",
+  "Trajectoires de particules et moyenne empirique du système": "Particle paths and empirical mean of the system",
+  "Moyenne empirique :": "Empirical mean:",
+  "Horizontale : temps de 0 à 5 ; verticale : position (plage visible : −1,67 à 3,17).": "Horizontal: time from 0 to 5; vertical: position (visible range: −1.67 to 3.17).",
+  "04 / PARTICULES": "04 / PARTICLES",
+  "Propagation du chaos": "Propagation of chaos",
+  "Chaque particule en interaction est couplée à une copie limite indépendante par le même bruit. Bleu : racine de l’erreur quadratique moyenne de couplage pour N particules ; une seule réalisation reste aléatoire.": "Each interacting particle is coupled to an independent limit copy using the same noise. Blue: root mean square coupling error for N particles; a single run remains random.",
+  "Nombre de particules": "Number of particles",
+  "Évolution de l’erreur de couplage entre particules et copies limites": "Coupling error over time between particles and limit copies",
+  "Racine de l’erreur quadratique moyenne :": "Root mean square error:",
+  "Horizontale : temps de 0 à 5 ; verticale : erreur de 0 à 0,8. Les valeurs hors plage sont écrêtées.": "Horizontal: time from 0 to 5; vertical: error from 0 to 0.8. Out-of-range values are clipped.",
+  "05 / ÉQUILIBRE": "05 / EQUILIBRIUM",
+  "Ergodicité vers l’équilibre": "Ergodicity towards equilibrium",
+  "Pour 300 particules initialisées à 2, la moyenne (bleu) et la variance empirique (or) évoluent vers 0 et 0,5. Pointillés : limites théoriques continues ; fluctuations et erreur de discrétisation persistent.": "For 300 particles starting at 2, the empirical mean (blue) and variance (gold) approach 0 and 0.5. Dashed lines: continuous-time theoretical limits; fluctuations and discretisation error remain.",
+  "Moyenne et variance empiriques convergeant vers leurs limites théoriques": "Empirical mean and variance approaching their theoretical limits",
+  "Moyenne :": "Mean:",
+  "· Variance :": "· Variance:",
+  "Horizontale : temps de 0 à 5 ; verticale : de −0,17 à 2,25. Les valeurs hors plage sont écrêtées.": "Horizontal: time from 0 to 5; vertical: from −0.17 to 2.25. Out-of-range values are clipped.",
+  "Modèle linéaire simplifié, simulé par Euler–Maruyama : les trajectoires et statistiques illustrent les phénomènes sans constituer une preuve.": "Simplified linear model simulated using Euler–Maruyama: trajectories and statistics illustrate the phenomena but do not constitute a proof.",
   "Descente de gradient": "Gradient descent",
   "Un point descend vers le minimum de f(x) = x² selon la règle x ← x − 0,2 × 2x.": "A point moves towards the minimum of f(x) = x² using the update x ← x − 0.2 × 2x.",
   "Courbe parabolique et point se dirigeant vers le minimum": "Parabolic curve and a point moving towards the minimum",
@@ -272,7 +299,7 @@ if (year) {
   year.textContent = String(new Date().getFullYear());
 }
 
-for (const card of document.querySelectorAll("[data-simulation]")) {
+for (const card of document.querySelectorAll('[data-simulation="gradient"], [data-simulation="brownian"]')) {
   const isGradient = card.dataset.simulation === "gradient";
   const play = card.querySelector(".lab-play");
   const reset = card.querySelector(".lab-reset");
@@ -280,14 +307,14 @@ for (const card of document.querySelectorAll("[data-simulation]")) {
   const point = card.querySelector(".lab-point");
   const step = card.querySelector(".lab-step");
   const maxSteps = isGradient ? 16 : 100;
-  let values = [isGradient ? 1.7 : 0];
+  let values = [isGradient ? 7.4 : 0];
   let timer = null;
 
   function draw() {
     const scale = isGradient ? 1 : Math.max(1, ...values.map(Math.abs)) * 1.1;
     const points = values.map((value, index) => {
-      const x = isGradient ? 200 + 86 * value : 20 + 360 * index / maxSteps;
-      const y = isGradient ? 150 - 32.5 * value ** 2 : 90 - 70 * value / scale;
+      const x = isGradient ? 20 + 45 * value : 20 + 360 * index / maxSteps;
+      const y = isGradient ? 150 - 7 * (value - 4) ** 2 : 90 - 70 * value / scale;
       return [x, y];
     });
     trail.setAttribute("points", points.map((coords) => coords.join(",")).join(" "));
@@ -295,6 +322,11 @@ for (const card of document.querySelectorAll("[data-simulation]")) {
     point.setAttribute("cx", last[0]);
     point.setAttribute("cy", last[1]);
     step.textContent = String(values.length - 1);
+    if (isGradient) {
+      const value = values[values.length - 1];
+      card.querySelector(".lab-value").textContent = value.toFixed(2);
+      card.querySelector(".lab-cost").textContent = ((value - 2) ** 2 + (value - 6) ** 2).toFixed(2);
+    }
   }
 
   function updateButton() {
@@ -309,16 +341,112 @@ for (const card of document.querySelectorAll("[data-simulation]")) {
     updateButton();
   }
 
+  for (const card of document.querySelectorAll('[data-simulation="langevin"], [data-simulation="chaos"], [data-simulation="ergodic"]')) {
+    const kind = card.dataset.simulation;
+    const play = card.querySelector(".lab-play");
+    const reset = card.querySelector(".lab-reset");
+    const step = card.querySelector(".lab-step");
+    const lines = [...card.querySelectorAll(".lab-series")];
+    const countSelect = card.querySelector(".lab-select");
+    const dt = 0.05;
+    const maxSteps = 100;
+    let particles;
+    let limits;
+    let series;
+    let iteration;
+    let timer = null;
+
+    function updateButton() {
+      play.textContent = timer === null ? (document.documentElement.lang === "en" ? "Start" : "Démarrer") : "Pause";
+      play.setAttribute("aria-pressed", String(timer !== null));
+    }
+
+    function pause() {
+      if (timer !== null) clearInterval(timer);
+      timer = null;
+      updateButton();
+    }
+
+    function addPoint(line, value, mapY) {
+      const y = Math.max(15, Math.min(160, mapY(value)));
+      series[line].push(`${20 + 360 * iteration / maxSteps},${y}`);
+    }
+
+    function draw() {
+      const mean = particles.reduce((sum, value) => sum + value, 0) / particles.length;
+      const variance = particles.reduce((sum, value) => sum + (value - mean) ** 2, 0) / particles.length;
+      if (kind === "langevin") {
+        for (let i = 0; i < 3; i += 1) addPoint(i, particles[i], (value) => 110 - 30 * value);
+        addPoint(3, mean, (value) => 110 - 30 * value);
+        card.querySelector(".lab-mean").textContent = mean.toFixed(2);
+      } else if (kind === "chaos") {
+        const error = Math.sqrt(particles.reduce((sum, value, i) => sum + (value - limits[i]) ** 2, 0) / particles.length);
+        addPoint(0, error, (value) => 150 - 130 * value / 0.8);
+        card.querySelector(".lab-error").textContent = error.toFixed(3);
+      } else {
+        addPoint(0, mean, (value) => 150 - 60 * value);
+        addPoint(1, variance, (value) => 150 - 60 * value);
+        card.querySelector(".lab-mean").textContent = mean.toFixed(2);
+        card.querySelector(".lab-variance").textContent = variance.toFixed(2);
+      }
+      lines.forEach((line, i) => line.setAttribute("points", series[i].join(" ")));
+      step.textContent = String(iteration);
+    }
+
+    function resetSimulation() {
+      pause();
+      const count = kind === "chaos" ? Number(countSelect.value) : kind === "ergodic" ? 300 : 40;
+      particles = Array(count).fill(2);
+      limits = Array(count).fill(2);
+      series = lines.map(() => []);
+      iteration = 0;
+      draw();
+    }
+
+    function advance() {
+      const mean = particles.reduce((sum, value) => sum + value, 0) / particles.length;
+      const limitMean = 2 * (1 - dt) ** iteration;
+      particles = particles.map((value, i) => {
+        const u = 1 - Math.random();
+        const noise = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()) * Math.sqrt(2 * dt);
+        if (kind === "chaos") limits[i] += (-2 * limits[i] + limitMean) * dt + noise;
+        return value + (-2 * value + mean) * dt + noise;
+      });
+      iteration += 1;
+      draw();
+      if (iteration >= maxSteps) pause();
+    }
+
+    play.addEventListener("click", () => {
+      if (timer !== null) {
+        pause();
+        return;
+      }
+      if (iteration >= maxSteps) resetSimulation();
+      timer = setInterval(advance, 100);
+      updateButton();
+    });
+    reset.addEventListener("click", resetSimulation);
+    if (countSelect) countSelect.addEventListener("change", resetSimulation);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+    });
+    window.addEventListener("portfolio-languagechange", updateButton);
+    play.disabled = false;
+    reset.disabled = false;
+    resetSimulation();
+  }
+
   function resetSimulation() {
     pause();
-    values = [isGradient ? 1.7 : 0];
+    values = [isGradient ? 7.4 : 0];
     draw();
   }
 
   function advance() {
     const current = values[values.length - 1];
     if (isGradient) {
-      values.push(current - 0.2 * 2 * current);
+      values.push(current - 0.1 * (4 * current - 16));
     } else {
       const u = 1 - Math.random();
       const v = Math.random();
