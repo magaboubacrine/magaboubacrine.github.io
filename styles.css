@@ -120,6 +120,29 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .research-card p { min-height: 59px; margin-bottom: 19px; color: #a6b5c6; font-size: 10px; line-height: 1.8; }
 .card-tags span { padding: 5px 7px; border: 1px solid rgba(142, 188, 255, .17); color: #a9bad0; font-family: var(--mono); font-size: 8px; }
 
+.lab { background: #f6f8fb; }
+.lab-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
+.lab-heading > p { max-width: 370px; margin: 0; color: #58697f; font-size: 12px; }
+.lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lab-card { padding: 26px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; box-shadow: 0 8px 30px rgba(17, 47, 76, .05); }
+.lab-number { color: #337d97; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
+.lab-card h3 { margin: 15px 0 8px; font-size: 17px; }
+.lab-card > p { min-height: 52px; margin: 0; color: #58697f; font-size: 11px; }
+.lab-plot { display: block; width: 100%; margin: 16px 0; border-radius: 4px; background: #0b2039; }
+.lab-gridline { fill: none; stroke: #24425d; stroke-width: 1; }
+.lab-axis { fill: none; stroke: #52718d; stroke-width: 1; }
+.lab-curve { fill: none; stroke: #789bc0; stroke-width: 2; }
+.lab-trail { fill: none; stroke: #66d5e8; stroke-width: 2; stroke-linejoin: round; }
+.lab-point { fill: #f3cb78; stroke: #fff; stroke-width: 2; }
+.lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lab-controls button { min-height: 38px; padding: 0 13px; border: 1px solid #236e84; border-radius: 4px; background: #176f86; color: #fff; font: 700 11px var(--font); cursor: pointer; }
+.lab-controls button:hover, .lab-controls button:focus-visible { background: #0d5265; }
+.lab-controls .lab-reset { background: transparent; color: #176176; }
+.lab-controls .lab-reset:hover, .lab-controls .lab-reset:focus-visible { background: #e8f4f6; }
+.lab-controls button:disabled { opacity: .5; cursor: not-allowed; }
+.lab-controls > span { margin-left: auto; color: #58697f; font: 10px var(--mono); }
+.lab-noscript { margin-top: 20px; color: #58697f; }
+
 .expertise { background: #edf2f7; }
 .expertise-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 95px; }
 .expertise-lead { max-width: 310px; margin: 21px 0 0; color: #68798e; font-size: 12px; line-height: 1.9; }
@@ -183,7 +206,11 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .contact-details > div > span { display: block; margin-bottom: 5px; color: #8298ae; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
 .contact-details a { color: #dce6f1; font-size: 10px; text-decoration: none; }
 .contact-details a:hover { color: var(--cyan); }
-.contact-details p { display: flex; gap: 17px; margin-bottom: 0; }
+.contact-details p { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
+.platform-links a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid rgba(142, 188, 255, .23); border-radius: 4px; }
+.platform-links a:hover, .platform-links a:focus-visible { border-color: var(--cyan); }
+.platform-links img { display: block; filter: invert(1); }
+.platform-mark { display: inline-grid; width: 17px; height: 17px; place-items: center; border: 1px solid #8ebcff; border-radius: 50%; color: #8ebcff; font: 700 9px var(--font); }
 
 .site-footer { background: #07182d; color: #8093a9; }
 .footer-inner { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 18px; }
@@ -242,6 +269,10 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
   .hero-bottom { gap: 10px; font-size: 7px; }
   .hero-bottom-line { width: 20px; }
   .section-pad { padding: 70px 0; }
+  .lab-heading { align-items: start; flex-direction: column; gap: 15px; }
+  .lab-grid { grid-template-columns: 1fr; }
+  .lab-card { padding: 20px; }
+  .lab-card > p { min-height: 0; }
   .intro-grid, .expertise-grid { grid-template-columns: 1fr; gap: 22px; }
   .intro-copy { padding-top: 0; }
   h2 { font-size: 32px; }

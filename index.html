@@ -157,6 +157,53 @@
         </div>
       </section>
 
+      <section class="lab section-pad" id="laboratoire" aria-labelledby="lab-title">
+        <div class="container">
+          <div class="lab-heading">
+            <div>
+              <p class="eyebrow eyebrow-dark">Laboratoire interactif</p>
+              <h2 id="lab-title">Les maths en mouvement.</h2>
+            </div>
+            <p>Deux simulations pédagogiques simplifiées pour explorer l’optimisation et l’aléatoire. Lancez-les à votre rythme.</p>
+          </div>
+          <div class="lab-grid">
+            <article class="lab-card" data-simulation="gradient">
+              <span class="lab-number">01 / OPTIMISATION</span>
+              <h3>Descente de gradient</h3>
+              <p>Un point descend vers le minimum de f(x) = x² selon la règle x ← x − 0,2 × 2x.</p>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Courbe parabolique et point se dirigeant vers le minimum">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-curve" d="M 28 20 Q 200 280 372 20"></path>
+                <polyline class="lab-trail"></polyline>
+                <circle class="lab-point" r="6"></circle>
+              </svg>
+              <div class="lab-controls">
+                <button class="lab-play" type="button" disabled>Démarrer</button>
+                <button class="lab-reset" type="button" disabled>Recommencer</button>
+                <span>Étape : <output class="lab-step">0</output></span>
+              </div>
+            </article>
+            <article class="lab-card" data-simulation="brownian">
+              <span class="lab-number">02 / PROBABILITÉS</span>
+              <h3>Mouvement brownien</h3>
+              <p>Une trajectoire simulée : à chaque pas, un incrément gaussien indépendant fait évoluer le processus.</p>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Trajectoire simulée d’un mouvement brownien au cours du temps">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-axis" d="M20 90H380"></path>
+                <polyline class="lab-trail"></polyline>
+                <circle class="lab-point" r="5"></circle>
+              </svg>
+              <div class="lab-controls">
+                <button class="lab-play" type="button" disabled>Démarrer</button>
+                <button class="lab-reset" type="button" disabled>Recommencer</button>
+                <span>Étape : <output class="lab-step">0</output></span>
+              </div>
+            </article>
+          </div>
+          <noscript><p class="lab-noscript">Activez JavaScript pour utiliser les simulations.</p></noscript>
+        </div>
+      </section>
+
       <section class="expertise section-pad" id="competences" aria-labelledby="expertise-title">
         <div class="container expertise-grid">
           <div>
@@ -283,7 +330,17 @@
           <div class="contact-details">
             <div><span>EMAIL</span></div>
             <div><span>TÉLÉPHONE</span></div>
-            <div><span>PROFILS</span><p><a href="https://cv.hal.science/magaboubacrine" target="_blank" rel="noopener noreferrer">HAL</a><a href="https://orcid.org/0000-0002-3281-1954" target="_blank" rel="noopener noreferrer">ORCID</a><a href="https://arxiv.org/a/aboubacrineassadek_m_1.html" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://www.idref.fr/291702821" target="_blank" rel="noopener noreferrer">IdRef</a><a href="https://www.linkedin.com/in/mohamed-alfaki-aboubacrine-assadek-ba402614b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></div>
+            <div><span>PROFILS & OUTILS</span>
+              <p class="platform-links">
+                <a href="https://cv.hal.science/magaboubacrine" target="_blank" rel="noopener noreferrer"><img src="assets/icons/hal.svg" alt="" width="17" height="17">HAL</a>
+                <a href="https://orcid.org/0000-0002-3281-1954" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.svg" alt="" width="17" height="17">ORCID</a>
+                <a href="https://arxiv.org/a/aboubacrineassadek_m_1.html" target="_blank" rel="noopener noreferrer"><img src="assets/icons/arxiv.svg" alt="" width="17" height="17">arXiv</a>
+                <a href="https://www.idref.fr/291702821" target="_blank" rel="noopener noreferrer"><span class="platform-mark" aria-hidden="true">iD</span>IdRef</a>
+                <a href="https://github.com/magaboubacrine" target="_blank" rel="noopener noreferrer"><img src="assets/icons/github.svg" alt="" width="17" height="17">GitHub</a>
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/python.svg" alt="" width="17" height="17">Python</a>
+                <a href="https://www.linkedin.com/in/mohamed-alfaki-aboubacrine-assadek-ba402614b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer"><span class="platform-mark" aria-hidden="true">in</span>LinkedIn</a>
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -119,6 +119,21 @@ const translations = {
   "un projet R&D ?": "an R&D project?",
   "Je serais heureux d’échanger sur vos enjeux en modélisation, probabilités appliquées et intelligence artificielle.": "I would be glad to discuss your challenges in modelling, applied probability, and artificial intelligence.",
   "Me contacter sur LinkedIn": "Contact me on LinkedIn",
+  "Laboratoire interactif": "Interactive lab",
+  "Les maths en mouvement.": "Mathematics in motion.",
+  "Deux simulations pédagogiques simplifiées pour explorer l’optimisation et l’aléatoire. Lancez-les à votre rythme.": "Two simplified educational simulations to explore optimisation and randomness. Start them at your own pace.",
+  "Descente de gradient": "Gradient descent",
+  "Un point descend vers le minimum de f(x) = x² selon la règle x ← x − 0,2 × 2x.": "A point moves towards the minimum of f(x) = x² using the update x ← x − 0.2 × 2x.",
+  "Courbe parabolique et point se dirigeant vers le minimum": "Parabolic curve and a point moving towards the minimum",
+  "02 / PROBABILITÉS": "02 / PROBABILITY",
+  "Mouvement brownien": "Brownian motion",
+  "Une trajectoire simulée : à chaque pas, un incrément gaussien indépendant fait évoluer le processus.": "A simulated path: at each step, an independent Gaussian increment moves the process.",
+  "Trajectoire simulée d’un mouvement brownien au cours du temps": "Simulated Brownian motion over time",
+  "Démarrer": "Start",
+  "Recommencer": "Reset",
+  "Étape :": "Step:",
+  "Activez JavaScript pour utiliser les simulations.": "Enable JavaScript to use the simulations.",
+  "PROFILS & OUTILS": "PROFILES & TOOLS",
   "PROFILS": "PROFILES",
   "EMAIL": "EMAIL",
   "TÉLÉPHONE": "PHONE",
@@ -212,6 +227,7 @@ function applyLanguage(language) {
   }
 
   updateMenuLabel(activeLanguage);
+  window.dispatchEvent(new Event("portfolio-languagechange"));
 }
 
 let savedLanguage = "fr";
@@ -254,4 +270,81 @@ if (menuToggle && siteNav) {
 const year = document.querySelector("#year");
 if (year) {
   year.textContent = String(new Date().getFullYear());
+}
+
+for (const card of document.querySelectorAll("[data-simulation]")) {
+  const isGradient = card.dataset.simulation === "gradient";
+  const play = card.querySelector(".lab-play");
+  const reset = card.querySelector(".lab-reset");
+  const trail = card.querySelector(".lab-trail");
+  const point = card.querySelector(".lab-point");
+  const step = card.querySelector(".lab-step");
+  const maxSteps = isGradient ? 16 : 100;
+  let values = [isGradient ? 1.7 : 0];
+  let timer = null;
+
+  function draw() {
+    const scale = isGradient ? 1 : Math.max(1, ...values.map(Math.abs)) * 1.1;
+    const points = values.map((value, index) => {
+      const x = isGradient ? 200 + 86 * value : 20 + 360 * index / maxSteps;
+      const y = isGradient ? 150 - 32.5 * value ** 2 : 90 - 70 * value / scale;
+      return [x, y];
+    });
+    trail.setAttribute("points", points.map((coords) => coords.join(",")).join(" "));
+    const last = points[points.length - 1];
+    point.setAttribute("cx", last[0]);
+    point.setAttribute("cy", last[1]);
+    step.textContent = String(values.length - 1);
+  }
+
+  function updateButton() {
+    const english = document.documentElement.lang === "en";
+    play.textContent = timer === null ? (english ? "Start" : "Démarrer") : "Pause";
+    play.setAttribute("aria-pressed", String(timer !== null));
+  }
+
+  function pause() {
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+    updateButton();
+  }
+
+  function resetSimulation() {
+    pause();
+    values = [isGradient ? 1.7 : 0];
+    draw();
+  }
+
+  function advance() {
+    const current = values[values.length - 1];
+    if (isGradient) {
+      values.push(current - 0.2 * 2 * current);
+    } else {
+      const u = 1 - Math.random();
+      const v = Math.random();
+      const gaussian = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      values.push(current + gaussian / Math.sqrt(maxSteps));
+    }
+    draw();
+    if (values.length > maxSteps) pause();
+  }
+
+  play.addEventListener("click", () => {
+    if (timer !== null) {
+      pause();
+      return;
+    }
+    if (values.length > maxSteps) resetSimulation();
+    timer = setInterval(advance, isGradient ? 350 : 100);
+    updateButton();
+  });
+  reset.addEventListener("click", resetSimulation);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+  });
+  window.addEventListener("portfolio-languagechange", updateButton);
+  play.disabled = false;
+  reset.disabled = false;
+  draw();
+  updateButton();
 }
