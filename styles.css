@@ -153,6 +153,24 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .lab-controls button:disabled { opacity: .5; cursor: not-allowed; }
 .lab-controls > span { margin-left: auto; color: #58697f; font: 10px var(--mono); }
 .lab-noscript { margin-top: 20px; color: #58697f; }
+.markov-lab { margin-top: 65px; padding: 32px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; }
+.markov-lab h2 { font-size: clamp(26px, 3vw, 36px); }
+.markov-lab > p:not(.eyebrow) { margin: 14px 0; color: #52657a; font-size: 12px; }
+.markov-selectors { display: flex; flex-wrap: wrap; gap: 16px 25px; margin: 22px 0; }
+.markov-selectors label { color: #24465b; font-size: 12px; font-weight: 700; }
+.markov-selectors select { max-width: 100%; }
+.markov-lab > .markov-current { color: #18374e; }
+.markov-state { color: #14667d; }
+.markov-controls { justify-content: flex-start; }
+.markov-table-wrap { max-width: 100%; overflow-x: auto; }
+.markov-lab table { width: 100%; border-collapse: collapse; color: #294354; font-size: 11px; text-align: left; }
+.markov-lab caption { padding: 12px 0; color: #17364b; font-size: 12px; font-weight: 700; text-align: left; }
+.markov-lab th, .markov-lab td { min-width: 82px; padding: 10px 8px; border-bottom: 1px solid #e1e9ef; }
+.markov-lab th { font-weight: 700; }
+.markov-lab tbody th { color: #174e61; }
+.markov-details { margin-top: 20px; color: #22566b; font-size: 12px; }
+.markov-details summary { font-weight: 700; cursor: pointer; }
+.markov-details p { color: #52657a; }
 
 .expertise { background: #edf2f7; }
 .expertise-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 95px; }
@@ -284,6 +302,7 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
   .lab-grid { grid-template-columns: 1fr; }
   .lab-card { padding: 20px; }
   .lab-card > p { min-height: 0; }
+  .markov-lab { padding: 20px; }
   .intro-grid, .expertise-grid { grid-template-columns: 1fr; gap: 22px; }
   .intro-copy { padding-top: 0; }
   h2 { font-size: 32px; }

@@ -18,6 +18,7 @@
     >
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="markov.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -251,6 +252,35 @@
             </article>
           </div>
           <p class="lab-note">Modèle linéaire simplifié, simulé par Euler–Maruyama : les trajectoires et statistiques illustrent les phénomènes sans constituer une preuve.</p>
+          <section class="markov-lab" id="markov" aria-labelledby="markov-title">
+            <p class="eyebrow eyebrow-dark">Explorer les chaînes de Markov</p>
+            <h2 id="markov-title">Trois modèles, une même idée.</h2>
+            <p>Choisissez un exemple et un état initial. À chaque pas, le prochain état dépend uniquement de l’état actuel et de la matrice de transition.</p>
+            <div class="markov-selectors">
+              <div><label for="markov-model">Exemple</label><select class="lab-select" id="markov-model" disabled><option value="maintenance">Maintenance industrielle</option><option value="weather">Météo</option><option value="queue">File d’attente</option></select></div>
+              <div><label for="markov-initial">État initial</label><select class="lab-select" id="markov-initial" disabled></select></div>
+            </div>
+            <p class="markov-description"></p>
+            <p class="markov-current"><span>État actuel :</span> <strong class="markov-state"></strong> · <span>Étapes :</span> <output class="markov-step">0</output></p>
+            <div class="lab-controls markov-controls">
+              <button class="markov-play" type="button" disabled>Démarrer</button>
+              <button class="markov-next lab-reset" type="button" disabled>Un pas</button>
+              <button class="markov-reset lab-reset" type="button" disabled>Recommencer</button>
+            </div>
+            <p class="markov-note">La prévision est calculée par multiplication matricielle ; les fréquences décrivent une seule trajectoire, état initial inclus. La distribution stationnaire est une limite théorique, pas une garantie à court terme.</p>
+            <div class="markov-table-wrap">
+              <table class="markov-results">
+                <caption>Comparer trajectoire, prévision et équilibre</caption>
+                <thead><tr><th scope="col">État</th><th scope="col">Fréquence observée</th><th scope="col">Prévision au pas actuel</th><th scope="col">Stationnaire</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <details class="markov-details">
+              <summary>Voir la matrice de transition</summary>
+              <p>Chaque ligne indique l’état actuel, chaque colonne l’état suivant ; les probabilités d’une ligne totalisent 100 %.</p>
+              <div class="markov-table-wrap"><table class="markov-matrix"><caption>Matrice de transition</caption><thead></thead><tbody></tbody></table></div>
+            </details>
+          </section>
           <noscript><p class="lab-noscript">Activez JavaScript pour utiliser les simulations.</p></noscript>
         </div>
       </section>
