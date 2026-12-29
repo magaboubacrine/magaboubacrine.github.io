@@ -18,6 +18,7 @@
     >
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="euler.js" defer></script>
     <script src="markov.js" defer></script>
   </head>
   <body>
@@ -167,6 +168,7 @@
             </div>
             <p>Des simulations pédagogiques simplifiées pour explorer l’optimisation et les systèmes stochastiques. Lancez-les à votre rythme.</p>
           </div>
+          <div class="lab-group-heading"><span>01</span><h3>Optimisation & hasard</h3></div>
           <div class="lab-grid">
             <article class="lab-card" data-simulation="gradient">
               <span class="lab-number">01 / OPTIMISATION</span>
@@ -202,9 +204,30 @@
               </div>
             </article>
           </div>
+          <div class="lab-group-heading"><span>02</span><h3>Diffusions & systèmes de particules</h3></div>
           <div class="lab-grid lab-grid-extra">
+            <article class="lab-card" data-simulation="euler">
+              <span class="lab-number">03 / DIFFUSION</span>
+              <h3>Schéma d’Euler–Maruyama</h3>
+              <p>Une diffusion d’Ornstein–Uhlenbeck revient vers zéro sous l’effet d’un rappel et d’un bruit. Bleu : une trajectoire d’Euler ; pointillés or : moyenne théorique de la diffusion continue, pas une trajectoire exacte.</p>
+              <p class="lab-formula">dXₜ = −Xₜ dt + dWₜ ; X₀ = 2<br>Xₖ₊₁ = Xₖ − Xₖ Δt + √Δt Zₖ, Zₖ ∼ N(0, 1)<br>E[Xₜ] = 2e⁻ᵗ</p>
+              <label class="lab-select-label" for="euler-step-size">Pas de temps Δt</label>
+              <select id="euler-step-size" class="lab-select" disabled><option value="0.2">0,2</option><option value="0.1" selected>0,1</option><option value="0.05">0,05</option><option value="0.02">0,02</option></select>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Trajectoire d’Euler et moyenne théorique d’une diffusion d’Ornstein–Uhlenbeck">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-axis" d="M20 110H380"></path>
+                <polyline class="euler-reference lab-euler-reference"></polyline>
+                <polyline class="euler-trajectory lab-series"></polyline>
+                <circle class="euler-point lab-point" r="5"></circle>
+              </svg>
+              <p class="lab-metric">Temps : <output class="euler-time">0.00</output> · Position : <output class="euler-value">2.00</output></p>
+              <p class="lab-caption">Horizontale : temps de 0 à 5 ; verticale : position de −1,43 à 2,71. Les valeurs hors plage sont écrêtées. Changer le pas réinitialise la trajectoire.</p>
+              <div class="lab-controls">
+                <button class="euler-play" type="button" disabled>Démarrer</button><button class="euler-next lab-reset" type="button" disabled>Un pas</button><button class="euler-reset lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="euler-step">0</output></span>
+              </div>
+            </article>
             <article class="lab-card" data-simulation="langevin">
-              <span class="lab-number">03 / CHAMP MOYEN</span>
+              <span class="lab-number">04 / CHAMP MOYEN</span>
               <h3>Langevin en champ moyen</h3>
               <p>Des capteurs fictifs s’ajustent vers une référence zéro et la moyenne du groupe, malgré un bruit individuel. Bleu : trois trajectoires ; or : moyenne empirique. Pas Δt = 0,05.</p>
               <p class="lab-formula">dXᵢ = (−2Xᵢ + mᴺ)dt + √2 dWᵢ ; mᴺ = ΣXᵢ/N</p>
@@ -220,7 +243,7 @@
               </div>
             </article>
             <article class="lab-card" data-simulation="chaos">
-              <span class="lab-number">04 / PARTICULES</span>
+              <span class="lab-number">05 / PARTICULES</span>
               <h3>Propagation du chaos</h3>
               <p>Chaque particule en interaction est couplée à une copie limite indépendante par le même bruit. Bleu : racine de l’erreur quadratique moyenne de couplage pour N particules ; une seule réalisation reste aléatoire.</p>
               <p class="lab-formula">dYᵢ = (−2Yᵢ + m(t))dt + √2 dWᵢ ; m(t) = 2e⁻ᵗ ; Euler : mₖ = 2(1 − Δt)ᵏ</p>
@@ -236,7 +259,7 @@
               </div>
             </article>
             <article class="lab-card" data-simulation="ergodic">
-              <span class="lab-number">05 / ÉQUILIBRE</span>
+              <span class="lab-number">06 / ÉQUILIBRE</span>
               <h3>Ergodicité vers l’équilibre</h3>
               <p>Pour 300 particules initialisées à 2, la moyenne (bleu) et la variance empirique (or) évoluent vers 0 et 0,5. Pointillés : limites théoriques continues ; fluctuations et erreur de discrétisation persistent.</p>
               <p class="lab-formula">m(t) = 2e⁻ᵗ ; v(t) = (1 − e⁻⁴ᵗ)/2</p>

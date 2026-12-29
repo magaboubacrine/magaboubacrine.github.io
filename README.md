@@ -17,6 +17,7 @@ Puis consultez <http://localhost:8000>.
 - `index.html` — contenu et structure accessibles
 - `styles.css` — identité visuelle responsive bleu nuit
 - `script.js` — navigation mobile et année du pied de page
+- `euler.js` — simulation d’une diffusion par Euler–Maruyama
 - `markov.js` — modèles et simulations de chaînes de Markov finies
 - `assets/mohamed-alfaki.jpg` — portrait de profil
 - `assets/icons/` — icônes de plateformes issues de [Simple Icons](https://simpleicons.org/), sous licence [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)
@@ -25,6 +26,6 @@ Les profils, affiliations et références de publications sont renseignés à pa
 
 Le site est disponible en français et en anglais ; utilisez le bouton EN/FR dans l’en-tête pour changer de langue.
 
-La rubrique « Laboratoire interactif » propose des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. Les processus stochastiques sont discrétisés par Euler–Maruyama ; le couplage réutilise le même bruit pour chaque paire de particules.
+La rubrique « Laboratoire interactif » propose des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, diffusion d’Ornstein–Uhlenbeck par Euler–Maruyama avec pas réglable, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. La courbe de référence de la diffusion est la moyenne théorique continue, et non une trajectoire exacte. Le couplage en champ moyen réutilise le même bruit pour chaque paire de particules.
 
 Les trois chaînes de Markov comparent une trajectoire simulée, la loi exacte au pas courant et une distribution stationnaire calculée numériquement. La file d’attente discrète a une capacité de trois clients : à chaque pas, arrivée de probabilité 0,4 et départ de probabilité 0,6 sont indépendants ; une arrivée est refusée si la file est déjà pleine au début du pas.
