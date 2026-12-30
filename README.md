@@ -21,6 +21,7 @@ Puis consultez <http://localhost:8000>.
 - `markov.js` — modèles et simulations de chaînes de Markov finies
 - `coupling.js` — couplage de diffusions et Langevin cinétique en champ moyen
 - `constraint.js` — évolution exacte des moments gaussiens avec ou sans contrainte de moyenne
+- `qsd.js` — approximation auto-interactive d’une distribution quasi stationnaire
 - `assets/mohamed-alfaki.jpg` — portrait de profil
 - `assets/icons/` — icônes de plateformes issues de [Simple Icons](https://simpleicons.org/), sous licence [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)
 
@@ -35,3 +36,5 @@ Les trois chaînes de Markov comparent une trajectoire simulée, la loi exacte a
 Inspirées de [l’article sur l’ergodicité et le couplage synchrone](https://arxiv.org/abs/2509.03124), deux expériences comparent bruits communs et indépendants et simulent des particules cinétiques avec friction réglable. Les modèles linéaires et les trajectoires numériques illustrent les idées de l’article sans vérifier ses hypothèses générales ou ses bornes.
 
 Inspirée de [l’article sur les flots de gradient de Wasserstein contraints](https://arxiv.org/abs/2610.06343v2), l’expérience gaussienne compare une moyenne fixée à une évolution libre. Elle affiche les moments exacts et l’entropie relative à l’équilibre de chaque mode ; elle ne simule ni particules ni schéma JKO.
+
+Inspirée de la section 2.3 de [l’article sur les distributions quasi stationnaires](https://arxiv.org/abs/2506.21087v1), une trajectoire auto-interactive évolue par Euler avec h = 0,01 dans ]−1, 1[ et renaît à une position choisie uniformément dans son histoire à chaque sortie. L’histogramme représente la mesure d’occupation, tandis que la courbe de référence est la densité symétrique de la diffusion continue. La discrétisation et les fluctuations empêchent d’assimiler une réalisation finie à une preuve de convergence.

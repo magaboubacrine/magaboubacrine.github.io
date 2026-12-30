@@ -22,6 +22,7 @@
     <script src="markov.js" defer></script>
     <script src="coupling.js" defer></script>
     <script src="constraint.js" defer></script>
+    <script src="qsd.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -358,6 +359,27 @@
               <p class="lab-caption">Bleu : moyenne ; or : variance. Temps de 0 à 5 ; verticale de 0 à 2,5. L’écart d’énergie est l’entropie relative à l’équilibre propre à chaque mode : N(2, 1) avec contrainte, N(0, 1) sans contrainte. Ce cas explicite illustre l’idée, sans résoudre un schéma JKO ni prouver les résultats généraux. Changer de mode recommence.</p>
               <div class="lab-controls">
                 <button class="constraint-play" type="button" disabled>Démarrer</button><button class="constraint-next lab-reset" type="button" disabled>Un pas</button><button class="constraint-reset lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="constraint-step">0</output></span>
+              </div>
+            </article>
+            <article class="lab-card" data-simulation="qsd">
+              <span class="lab-number">10 / QUASI-STATIONNARITÉ</span>
+              <h3>Survivre et renaître : distribution quasi stationnaire</h3>
+              <p>Une trajectoire évolue dans l’intervalle ]−1, 1[. Si elle en sort, elle renaît en une position tirée uniformément parmi ses positions précédentes. Sa moyenne passée influence sa dérive.</p>
+              <p class="lab-formula">X* = Xₙ + γmₙh + √h Zₙ ; h = 0,01<br>mₙ = (X₀ + ··· + Xₙ)/(n + 1) ; Zₙ ∼ N(0, 1)</p>
+              <label class="lab-select-label" for="qsd-gamma">Interaction γ</label>
+              <select id="qsd-gamma" class="lab-select" disabled><option value="0.5">0,5</option><option value="1">1</option><option value="4" selected>4</option></select>
+              <label class="lab-select-label" for="qsd-initial">Position initiale</label>
+              <select id="qsd-initial" class="lab-select" disabled><option value="-0.5">−0,5</option><option value="0">0</option><option value="0.5" selected>0,5</option></select>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Distribution des positions passées et référence quasi stationnaire symétrique">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-axis" d="M20 150H380"></path>
+                <polyline class="qsd-reference lab-euler-reference"></polyline><polyline class="qsd-density lab-series"></polyline>
+              </svg>
+              <p class="lab-metric"><span>Moyenne passée :</span> <output class="qsd-mean">0.50</output> · <span>Position actuelle :</span> <output class="qsd-position">0.50</output> · <span>Renaissances :</span> <output class="qsd-deaths">0</output></p>
+              <p class="lab-caption">Bleu : histogramme des positions visitées ; or pointillé : densité symétrique théorique π₀(x) = π/4 cos(πx/2) de la diffusion continue. Horizontale : position de −1 à 1 ; verticale : densité de 0 à 2, écrêtée au-delà. Une réalisation et un pas fini ne prouvent pas la convergence ; plusieurs distributions peuvent exister. Changer les paramètres recommence.</p>
+              <p class="lab-caption">Inspiré de la section 2.3 de <a href="https://arxiv.org/abs/2506.21087v1" target="_blank" rel="noopener noreferrer">Quasi-Stationary Distributions of Interacting Dynamical Systems and their approximation</a> (Aboubacrine Assadek et Panloup).</p>
+              <div class="lab-controls">
+                <button class="qsd-play" type="button" disabled>Démarrer</button><button class="qsd-next lab-reset" type="button" disabled>500 pas</button><button class="qsd-reset lab-reset" type="button" disabled>Recommencer</button><span>Étapes : <output class="qsd-step">0</output></span>
               </div>
             </article>
           </div>
