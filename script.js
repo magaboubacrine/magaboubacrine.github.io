@@ -5,6 +5,19 @@ const translations = {
   "Navigation principale": "Main navigation",
   "Recherche": "Research",
   "Parcours": "Experience",
+  "Cours Python": "Python course",
+  "Enseignement ouvert": "Open teaching",
+  "Python, à votre rythme.": "Python, at your own pace.",
+  "Mon site de cours gratuit, en français et en anglais : des premiers programmes aux simulations et à la modélisation.": "My free course website, in French and English: from first programs to simulation and modelling.",
+  "Débutant": "Beginner",
+  "Variables, conditions, boucles, fonctions et listes.": "Variables, conditions, loops, functions and lists.",
+  "Commencer le cours": "Start the course",
+  "Intermédiaire": "Intermediate",
+  "Matrices, graphiques, simulations et ajustement de modèles.": "Matrices, plots, simulations and model fitting.",
+  "Exercices": "Exercises",
+  "Quiz et exercices de code avec corrections dépliables.": "Quizzes and coding exercises with expandable solutions.",
+  "S’entraîner": "Practise",
+  "Voir tout le site de cours": "Visit the full course website",
   "Me contacter": "Contact me",
   "Contact": "Contact",
   "Publications": "Publications",
@@ -349,6 +362,20 @@ try {
   console.warn("Could not read the saved language preference.", error);
 }
 applyLanguage(savedLanguage);
+
+// The course site shares this origin but stores its language under its own key.
+function shareLanguageWithCourse() {
+  try {
+    localStorage.setItem("site-language", document.documentElement.lang);
+  } catch (error) {
+    console.warn("Could not share the language preference.", error);
+  }
+}
+for (const link of document.querySelectorAll("[data-course-link]")) {
+  link.addEventListener("click", shareLanguageWithCourse);
+  link.addEventListener("auxclick", shareLanguageWithCourse);
+  link.addEventListener("contextmenu", shareLanguageWithCourse);
+}
 
 if (languageToggle) {
   languageToggle.addEventListener("click", () => {

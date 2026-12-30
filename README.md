@@ -29,6 +29,8 @@ Les profils, affiliations et références de publications sont renseignés à pa
 
 Le site est disponible en français et en anglais ; utilisez le bouton EN/FR dans l’en-tête pour changer de langue.
 
+La section « Python, à votre rythme » renvoie vers le [site de cours](https://magaboubacrine.github.io/cours-python/) (dépôt `cours-python`). La langue choisie est transmise à ce site via la clé `localStorage` `site-language`.
+
 La rubrique « Laboratoire interactif » présente d’abord les chaînes de Markov, puis des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, diffusion d’Ornstein–Uhlenbeck par Euler–Maruyama avec pas réglable, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. La courbe de référence de la diffusion est la moyenne théorique continue, et non une trajectoire exacte. Le couplage en champ moyen réutilise le même bruit pour chaque paire de particules.
 
 Les autres expériences sont regroupées dans des sections dépliables par thème ; refermer une section met ses animations en pause sans les réinitialiser.

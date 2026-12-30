@@ -214,6 +214,14 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .education-grid p { margin: 5px 0 0; color: #a4b3c4; font-size: 9px; line-height: 1.8; }
 .education-grid strong { color: var(--white); font-size: 10px; }
 
+.courses { background: #e7eff5; color: #14263d; }
+.courses h2 { color: #14263d; }
+.courses-intro { max-width: 620px; margin: 16px 0 30px; color: #52657a; font-size: 13px; line-height: 1.8; }
+.courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+.courses-grid article { padding: 22px; border: 1px solid #c9d8e4; border-top: 3px solid #3387a1; background: #fff; }
+.courses-grid h3 { margin: 0 0 8px; font-size: 17px; }
+.courses-grid p { min-height: 3.6em; color: #52657a; font-size: 12px; line-height: 1.8; }
+.courses-button { border: 1px solid #9fb8c9; color: #163553; }
 .publications { background: var(--paper); }
 .publications-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
 .publications-heading .eyebrow { color: #337d97; }
@@ -263,6 +271,10 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .back-top:hover { color: var(--cyan); }
 
 @media (max-width: 900px) {
+  .site-nav { gap: 16px; }
+  .site-nav a { white-space: nowrap; }
+  .wordmark-mark { flex-shrink: 0; }
+  .wordmark { margin-right: 12px; }
   .hero { min-height: 620px; padding-top: 72px; }
   .hero-content { grid-template-columns: minmax(0, 1fr) 275px; gap: 35px; }
   .portrait-wrap { min-height: 350px; }
@@ -291,6 +303,8 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
   .site-nav a { padding: 12px 0; border-bottom: 1px solid rgba(142, 188, 255, .1); }
   .site-nav a:last-child { border-bottom: 0; }
   .lang-toggle { align-self: flex-start; margin-top: 12px; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .courses-grid p { min-height: 0; }
   .hero { min-height: auto; padding: 57px 0 0; }
   .hero-content { grid-template-columns: 1fr; gap: 5px; }
   .hero-copy { padding-bottom: 0; }
