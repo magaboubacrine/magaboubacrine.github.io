@@ -21,6 +21,7 @@
     <script src="euler.js" defer></script>
     <script src="markov.js" defer></script>
     <script src="coupling.js" defer></script>
+    <script src="constraint.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -340,9 +341,29 @@
                 <button class="experiment-play" type="button" disabled>Démarrer</button><button class="experiment-next lab-reset" type="button" disabled>Un pas</button><button class="experiment-reset lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="experiment-step">0</output></span>
               </div>
             </article>
+            <article class="lab-card" data-simulation="constraint">
+              <span class="lab-number">09 / CONTRAINTE</span>
+              <h3>Évolution gaussienne sous contrainte</h3>
+              <p>Pour une diffusion dans un potentiel quadratique, comparez une moyenne imposée à une évolution sans contrainte. Il s’agit des moments exacts de la loi, pas d’une simulation de particules.</p>
+              <p class="lab-formula">dX = −(X + λ)dt + √2 dW ; X₀ ∼ N(2, 0,25)<br>Avec contrainte : E[X] = 2, λ = −2 ; sans contrainte : λ = 0<br>Var(Xₜ) = 1 − 0,75e⁻²ᵗ</p>
+              <label class="lab-select-label" for="constraint-mode">Mode</label>
+              <select id="constraint-mode" class="lab-select" disabled><option value="constrained">Moyenne imposée</option><option value="free">Sans contrainte</option></select>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Moyenne et variance de la loi gaussienne">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-axis" d="M20 150H380"></path>
+                <polyline class="constraint-mean lab-series"></polyline><polyline class="constraint-variance lab-series lab-series-gold"></polyline>
+              </svg>
+              <p class="lab-metric">Moyenne : <output class="constraint-mean-value">2.00</output> · Variance : <output class="constraint-variance-value">0.25</output></p>
+              <p class="lab-metric">Multiplicateur λ : <output class="constraint-lambda">−2.00</output> · <span>Écart d’énergie libre :</span> <output class="constraint-energy">0.318</output></p>
+              <p class="lab-caption">Bleu : moyenne ; or : variance. Temps de 0 à 5 ; verticale de 0 à 2,5. L’écart d’énergie est l’entropie relative à l’équilibre propre à chaque mode : N(2, 1) avec contrainte, N(0, 1) sans contrainte. Ce cas explicite illustre l’idée, sans résoudre un schéma JKO ni prouver les résultats généraux. Changer de mode recommence.</p>
+              <div class="lab-controls">
+                <button class="constraint-play" type="button" disabled>Démarrer</button><button class="constraint-next lab-reset" type="button" disabled>Un pas</button><button class="constraint-reset lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="constraint-step">0</output></span>
+              </div>
+            </article>
           </div>
-          <p class="lab-note">Modèle linéaire simplifié, simulé par Euler–Maruyama : les trajectoires et statistiques illustrent les phénomènes sans constituer une preuve.</p>
+          <p class="lab-note">Ces expériences utilisent des modèles simplifiés ; plusieurs sont discrétisées par Euler–Maruyama. Elles illustrent les phénomènes sans constituer une preuve.</p>
           <p class="lab-note">Inspiré de l’article <a href="https://arxiv.org/abs/2509.03124" target="_blank" rel="noopener noreferrer">Exponential ergodicity of mean-field Langevin dynamics by synchronous coupling</a>, sections 3 et 4. Les expériences utilisent des modèles particuliers et ne vérifient pas les hypothèses générales ni les bornes du théorème.</p>
+          <p class="lab-note">L’évolution gaussienne est inspirée de <a href="https://arxiv.org/abs/2610.06343v2" target="_blank" rel="noopener noreferrer">A constrained Wasserstein gradient flow for mean-field Langevin dynamics</a>, notamment de l’exemple de contrainte linéaire en section 5.</p>
           <noscript><p class="lab-noscript">Activez JavaScript pour utiliser les simulations.</p></noscript>
         </div>
       </section>

@@ -20,6 +20,7 @@ Puis consultez <http://localhost:8000>.
 - `euler.js` — simulation d’une diffusion par Euler–Maruyama
 - `markov.js` — modèles et simulations de chaînes de Markov finies
 - `coupling.js` — couplage de diffusions et Langevin cinétique en champ moyen
+- `constraint.js` — évolution exacte des moments gaussiens avec ou sans contrainte de moyenne
 - `assets/mohamed-alfaki.jpg` — portrait de profil
 - `assets/icons/` — icônes de plateformes issues de [Simple Icons](https://simpleicons.org/), sous licence [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)
 
@@ -32,3 +33,5 @@ La rubrique « Laboratoire interactif » présente d’abord les chaînes de Mar
 Les trois chaînes de Markov comparent une trajectoire simulée, la loi exacte au pas courant et une distribution stationnaire calculée numériquement. La file d’attente discrète a une capacité de trois clients : à chaque pas, arrivée de probabilité 0,4 et départ de probabilité 0,6 sont indépendants ; une arrivée est refusée si la file est déjà pleine au début du pas.
 
 Inspirées de [l’article sur l’ergodicité et le couplage synchrone](https://arxiv.org/abs/2509.03124), deux expériences comparent bruits communs et indépendants et simulent des particules cinétiques avec friction réglable. Les modèles linéaires et les trajectoires numériques illustrent les idées de l’article sans vérifier ses hypothèses générales ou ses bornes.
+
+Inspirée de [l’article sur les flots de gradient de Wasserstein contraints](https://arxiv.org/abs/2610.06343v2), l’expérience gaussienne compare une moyenne fixée à une évolution libre. Elle affiche les moments exacts et l’entropie relative à l’équilibre de chaque mode ; elle ne simule ni particules ni schéma JKO.
