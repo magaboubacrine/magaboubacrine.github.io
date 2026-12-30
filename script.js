@@ -29,6 +29,13 @@ const translations = {
   "Des systèmes complexes aux solutions concrètes.": "From complex systems to practical solutions.",
   "Docteur en mathématiques appliquées de l’Université d’Angers et qualifié aux fonctions de Maître de conférences (CNU 25 & 26), je travaille à l’interface des probabilités, de l’analyse et du calcul scientifique.": "I hold a PhD in applied mathematics from the University of Angers and am qualified for associate professor positions (CNU sections 25 & 26). My work lies at the intersection of probability, analysis, and scientific computing.",
   "Mes recherches portent sur le comportement en temps long de systèmes stochastiques et sur l’analyse de convergence des algorithmes d’optimisation. J’aime faire dialoguer théorie, simulation numérique et enjeux de R&D industrielle.": "My research focuses on the long-term behaviour of stochastic systems and convergence analysis for optimisation algorithms. I enjoy connecting theory and numerical simulation with the challenges of industrial R&D.",
+  "Pour vos projets R&D": "For your R&D projects",
+  "Modéliser des systèmes soumis à l’incertitude et analyser leur stabilité.": "Model systems subject to uncertainty and analyse their stability.",
+  "Prototyper des simulations numériques en Python pour explorer un modèle.": "Prototype numerical simulations in Python to explore a model.",
+  "Étudier la convergence d’algorithmes d’optimisation stochastique.": "Study the convergence of stochastic optimisation algorithms.",
+  "Couplage & dynamique cinétique": "Coupling & kinetic dynamics",
+  "Contraintes & quasi-stationnarité": "Constraints & quasi-stationarity",
+  "Pour me joindre, envoyez-moi un message sur mon profil LinkedIn.": "To get in touch, send me a message on my LinkedIn profile.",
   "Découvrir mon parcours": "Explore my experience",
   "années en recherche et modélisation": "years in research and modelling",
   "d’enseignement supérieur": "of higher education teaching",
@@ -375,6 +382,14 @@ if (menuToggle && siteNav) {
 const year = document.querySelector("#year");
 if (year) {
   year.textContent = String(new Date().getFullYear());
+}
+
+for (const group of document.querySelectorAll(".lab-group")) {
+  group.addEventListener("toggle", () => {
+    if (!group.open) {
+      for (const play of group.querySelectorAll('button[aria-pressed="true"]')) play.click();
+    }
+  });
 }
 
 for (const card of document.querySelectorAll('[data-simulation="gradient"], [data-simulation="brownian"]')) {

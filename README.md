@@ -31,6 +31,8 @@ Le site est disponible en français et en anglais ; utilisez le bouton EN/FR dan
 
 La rubrique « Laboratoire interactif » présente d’abord les chaînes de Markov, puis des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, diffusion d’Ornstein–Uhlenbeck par Euler–Maruyama avec pas réglable, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. La courbe de référence de la diffusion est la moyenne théorique continue, et non une trajectoire exacte. Le couplage en champ moyen réutilise le même bruit pour chaque paire de particules.
 
+Les autres expériences sont regroupées dans des sections dépliables par thème ; refermer une section met ses animations en pause sans les réinitialiser.
+
 Les trois chaînes de Markov comparent une trajectoire simulée, la loi exacte au pas courant et une distribution stationnaire calculée numériquement. La file d’attente discrète a une capacité de trois clients : à chaque pas, arrivée de probabilité 0,4 et départ de probabilité 0,6 sont indépendants ; une arrivée est refusée si la file est déjà pleine au début du pas.
 
 Inspirées de [l’article sur l’ergodicité et le couplage synchrone](https://arxiv.org/abs/2509.03124), deux expériences comparent bruits communs et indépendants et simulent des particules cinétiques avec friction réglable. Les modèles linéaires et les trajectoires numériques illustrent les idées de l’article sans vérifier ses hypothèses générales ou ses bornes.
