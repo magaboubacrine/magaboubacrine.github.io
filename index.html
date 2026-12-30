@@ -20,6 +20,7 @@
     <script src="script.js" defer></script>
     <script src="euler.js" defer></script>
     <script src="markov.js" defer></script>
+    <script src="coupling.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -303,8 +304,45 @@
                 <button class="lab-play" type="button" disabled>Démarrer</button><button class="lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="lab-step">0</output></span>
               </div>
             </article>
+            <article class="lab-card" data-simulation="coupling">
+              <span class="lab-number">07 / COUPLAGE</span>
+              <h3>Couplage synchrone</h3>
+              <p>Deux diffusions partent de positions différentes. Comparez le même bruit et des bruits indépendants : seul le bruit commun s’annule dans la différence.</p>
+              <p class="lab-formula">dX = −X dt + √2 dW ; dY = −Y dt + √2 dB<br>X₀ = 2 ; Y₀ = −2 ; Δt = 0,05</p>
+              <label class="lab-select-label" for="coupling-noise">Bruit</label>
+              <select id="coupling-noise" class="lab-select" disabled><option value="shared">Commun</option><option value="independent">Indépendant</option></select>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Trajectoires de deux diffusions couplées">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-axis" d="M20 90H380"></path>
+                <polyline class="lab-series"></polyline><polyline class="lab-series lab-series-gold"></polyline>
+              </svg>
+              <p class="lab-metric">Écart |X − Y| : <output class="experiment-value">4.00</output></p>
+              <p class="lab-caption">Bleu : X ; or : Y. Temps de 0 à 5 ; positions visibles de −3 à 3, écrêtées au-delà. Bruit commun : écart numérique exact 4 × 0,95ᵏ, pas une distance de Wasserstein calculée. Changer de bruit recommence.</p>
+              <div class="lab-controls">
+                <button class="experiment-play" type="button" disabled>Démarrer</button><button class="experiment-next lab-reset" type="button" disabled>Un pas</button><button class="experiment-reset lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="experiment-step">0</output></span>
+              </div>
+            </article>
+            <article class="lab-card" data-simulation="kinetic">
+              <span class="lab-number">08 / CINÉTIQUE</span>
+              <h3>Langevin cinétique en champ moyen</h3>
+              <p>Cent particules possèdent une position et une vitesse. Le confinement, la friction et l’interaction avec la position moyenne influencent leur évolution.</p>
+              <p class="lab-formula">dPᵢ = Vᵢ dt ; dVᵢ = (−γVᵢ − 2Pᵢ + mᴺ)dt + √2 dWᵢ<br>mᴺ = ΣPᵢ/N ; N = 100 ; Δt = 0,05<br>Pᵢ(0) = 2 ; Vᵢ(0) = 0</p>
+              <label class="lab-select-label" for="kinetic-friction">Friction γ</label>
+              <select id="kinetic-friction" class="lab-select" disabled><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select>
+              <svg class="lab-plot" viewBox="0 0 400 180" role="img" aria-label="Moyennes empiriques de la position et de la vitesse">
+                <path class="lab-gridline" d="M20 30H380 M20 90H380 M20 150H380 M100 15V160 M200 15V160 M300 15V160"></path>
+                <path class="lab-axis" d="M20 90H380"></path>
+                <polyline class="lab-series"></polyline><polyline class="lab-series lab-series-gold"></polyline>
+              </svg>
+              <p class="lab-metric">Moyenne des positions : <output class="experiment-value">2.00</output> · <span>Moyenne des vitesses :</span> <output class="experiment-secondary">0.00</output></p>
+              <p class="lab-caption">Bleu : position moyenne ; or : vitesse moyenne. Temps de 0 à 10 ; valeurs visibles de −3 à 3, écrêtées au-delà. La friction modifiée redémarre la simulation ; le bruit reste fixé à √2.</p>
+              <div class="lab-controls">
+                <button class="experiment-play" type="button" disabled>Démarrer</button><button class="experiment-next lab-reset" type="button" disabled>Un pas</button><button class="experiment-reset lab-reset" type="button" disabled>Recommencer</button><span>Étape : <output class="experiment-step">0</output></span>
+              </div>
+            </article>
           </div>
           <p class="lab-note">Modèle linéaire simplifié, simulé par Euler–Maruyama : les trajectoires et statistiques illustrent les phénomènes sans constituer une preuve.</p>
+          <p class="lab-note">Inspiré de l’article <a href="https://arxiv.org/abs/2509.03124" target="_blank" rel="noopener noreferrer">Exponential ergodicity of mean-field Langevin dynamics by synchronous coupling</a>, sections 3 et 4. Les expériences utilisent des modèles particuliers et ne vérifient pas les hypothèses générales ni les bornes du théorème.</p>
           <noscript><p class="lab-noscript">Activez JavaScript pour utiliser les simulations.</p></noscript>
         </div>
       </section>
