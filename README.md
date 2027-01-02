@@ -35,8 +35,6 @@ La section « Python, à votre rythme » renvoie vers le [site de cours](https:/
 
 Le formulaire de contact envoie les messages directement du navigateur à Web3Forms. La clé d’accès, dans l’attribut `data-access-key` de `index.html`, est publique ; hCaptcha et un champ piège limitent le spam. hCaptcha doit être activé dans les paramètres du formulaire Web3Forms. La clé publique du widget est celle fournie par Web3Forms pour son offre gratuite.
 
-Le dossier `worker/` (ancien relais Cloudflare) n’est plus utilisé par le site.
-
 La rubrique « Laboratoire interactif » présente d’abord les chaînes de Markov, puis des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, diffusion d’Ornstein–Uhlenbeck par Euler–Maruyama avec pas réglable, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. La courbe de référence de la diffusion est la moyenne théorique continue, et non une trajectoire exacte. Le couplage en champ moyen réutilise le même bruit pour chaque paire de particules.
 
 Les autres expériences sont regroupées dans des sections dépliables par thème ; refermer une section met ses animations en pause sans les réinitialiser.

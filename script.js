@@ -75,7 +75,6 @@ const translations = {
   "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. hCaptcha vérifie les envois et peut traiter des données techniques. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. hCaptcha checks submissions and may process technical data. Please do not send sensitive information.",
   "Confidentialité Web3Forms": "Web3Forms privacy",
   "Confidentialité hCaptcha": "hCaptcha privacy",
-  "Confidentialité Cloudflare": "Cloudflare privacy",
   "Découvrir mon parcours": "Explore my experience",
   "années en recherche et modélisation": "years in research and modelling",
   "d’enseignement supérieur": "of higher education teaching",
