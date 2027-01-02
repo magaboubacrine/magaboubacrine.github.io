@@ -531,6 +531,8 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
 
       submitButton.disabled = true;
       setContactStatus("Envoi en cours…", "Sending…");
+      let deliveryStatus = 0;
+      let deliveryMessage = "";
       try {
         const controller = new AbortController();
         const timeoutId = window.setTimeout(() => controller.abort(), 20_000);
@@ -553,8 +555,10 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
         } catch {
           result = {};
         }
+        deliveryStatus = response.status;
+        deliveryMessage = typeof result.message === "string" ? result.message : "";
         if (!response.ok || result.success !== true) {
-          throw new Error(result.message || `Contact request failed (${response.status}).`);
+          throw new Error(deliveryMessage || `Contact request failed (${deliveryStatus}).`);
         }
 
         contactForm.reset();
@@ -577,9 +581,34 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
             "The server took too long to respond. Please retry or contact me on LinkedIn.",
           );
         } else {
+          let frenchMessage =
+            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.";
+          let englishMessage =
+            "Message could not be sent. Please retry or contact me on LinkedIn.";
+          if (deliveryStatus === 429) {
+            frenchMessage =
+              "Vous avez envoyé trop de messages récemment. Attendez puis réessayez.";
+            englishMessage =
+              "Too many messages were sent recently. Please wait and try again.";
+          } else if (deliveryStatus === 503) {
+            frenchMessage =
+              "Le service de messagerie est momentanément indisponible. Réessayez plus tard.";
+            englishMessage =
+              "The messaging service is temporarily unavailable. Please try again later.";
+          } else if (deliveryStatus === 502) {
+            frenchMessage =
+              "Le service n’a pas pu transmettre le message. Réessayez plus tard.";
+            englishMessage =
+              "The service could not deliver the message. Please try again later.";
+          } else if (deliveryStatus === 400) {
+            frenchMessage =
+              "La vérification ou les informations du formulaire sont invalides.";
+            englishMessage =
+              "The verification or form information is invalid.";
+          }
           setContactStatus(
-            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
-            "Message could not be sent. Please retry or contact me on LinkedIn.",
+            frenchMessage,
+            englishMessage,
           );
         }
       }
