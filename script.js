@@ -487,9 +487,12 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
             "Too many messages were sent recently. Please wait and try again.",
           );
         } else {
+          const detail = deliveryStatus
+            ? `${deliveryStatus} – ${error.message}`
+            : error.message;
           setContactStatus(
-            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
-            "Message could not be sent. Please retry or contact me on LinkedIn.",
+            `L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn. (${detail})`,
+            `Message could not be sent. Please retry or contact me on LinkedIn. (${detail})`,
           );
         }
       } finally {
