@@ -61,6 +61,29 @@ test("fails closed if an upstream secret is not configured", async () => {
   assert.equal(response.status, 503);
 });
 
+test("uses a fallback limiter when the Cloudflare binding is absent", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("siteverify")) {
+      return Response.json({
+        success: true,
+        hostname: "magaboubacrine.github.io",
+        action: "contact",
+      });
+    }
+    return Response.json({ success: true });
+  };
+  try {
+    const response = await contactWorker.fetch(
+      request(validBody),
+      makeEnv({ CONTACT_RATE_LIMITER: undefined }),
+    );
+    assert.equal(response.status, 200);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("rate-limits repeated submissions", async () => {
   const response = await contactWorker.fetch(
     request(validBody),

@@ -4,6 +4,20 @@ const jsonHeaders = {
   "Vary": "Origin",
 };
 
+const fallbackLimits = new Map();
+
+function fallbackLimit(ip) {
+  const now = Date.now();
+  const entry = fallbackLimits.get(ip);
+  if (!entry || now >= entry.resetAt) {
+    fallbackLimits.set(ip, { count: 1, resetAt: now + 60_000 });
+    return true;
+  }
+  if (entry.count >= 5) return false;
+  entry.count += 1;
+  return true;
+}
+
 function jsonResponse(body, status, origin, allowedOrigin) {
   const headers = new Headers(jsonHeaders);
   if (origin === allowedOrigin) {
@@ -78,18 +92,21 @@ export default {
 
     if (
       !env.WEB3FORMS_ACCESS_KEY ||
-      !env.TURNSTILE_SECRET_KEY ||
-      !env.CONTACT_RATE_LIMITER
+      !env.TURNSTILE_SECRET_KEY
     ) {
       return respond({ success: false, message: "Service unavailable." }, 503);
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     let limitResult;
-    try {
-      limitResult = await env.CONTACT_RATE_LIMITER.limit({ key: ip });
-    } catch {
-      return respond({ success: false, message: "Service unavailable." }, 503);
+    if (env.CONTACT_RATE_LIMITER) {
+      try {
+        limitResult = await env.CONTACT_RATE_LIMITER.limit({ key: ip });
+      } catch {
+        limitResult = { success: fallbackLimit(ip) };
+      }
+    } else {
+      limitResult = { success: fallbackLimit(ip) };
     }
     if (!limitResult.success) {
       return respond({ success: false, message: "Too many requests." }, 429);
