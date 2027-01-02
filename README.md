@@ -47,7 +47,7 @@ Le formulaire de contact est prêt à utiliser un Worker Cloudflare sans publier
    ```
 
    Saisissez la nouvelle clé Web3Forms et la clé secrète Turnstile dans les invites Wrangler. `worker/wrangler.toml` configure une limite de 5 requêtes par minute et par adresse IP (compteurs locaux à chaque centre Cloudflare, donc non globaux).
-3. Remplacez `SET_WORKER_ENDPOINT` et `SET_TURNSTILE_SITE_KEY` dans `index.html` par l’URL `workers.dev` déployée et la clé publique du widget Turnstile. Le formulaire restera masqué tant que ces deux valeurs sont des placeholders. Publiez ensuite le site Pages.
+3. La clé publique du widget Turnstile est configurée dans `index.html`. Remplacez `SET_WORKER_ENDPOINT` par l’URL `workers.dev` déployée, puis publiez le site Pages. Le formulaire reste masqué tant que l’URL n’est pas configurée.
 4. Testez un envoi réel, puis révoquez toute ancienne clé exposée. La validation Turnstile est vérifiée par le Worker avant de contacter Web3Forms.
 
 Les contrôles du Worker se testent avec `node --test worker/test/contact-worker.test.mjs`. Les variables secrètes sont liées au Worker, jamais au site statique. Ne partagez ni votre nouvelle clé Web3Forms, ni le secret Turnstile ; vous pouvez les saisir directement dans Wrangler.
