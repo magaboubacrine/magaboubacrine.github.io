@@ -532,6 +532,8 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
       submitButton.disabled = true;
       setContactStatus("Envoi en cours…", "Sending…");
       try {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 20_000);
         const response = await fetch(workerEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -542,10 +544,17 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
             turnstileToken,
             website: contactForm.querySelector("#contact-website").value,
           }),
+          signal: controller.signal,
         });
-        const result = await response.json();
+        window.clearTimeout(timeoutId);
+        let result = {};
+        try {
+          result = await response.json();
+        } catch {
+          result = {};
+        }
         if (!response.ok || result.success !== true) {
-          throw new Error(`Contact request failed (${response.status}).`);
+          throw new Error(result.message || `Contact request failed (${response.status}).`);
         }
 
         contactForm.reset();
@@ -562,10 +571,17 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
         tokenInput.value = "";
         submitButton.disabled = true;
         if (turnstileWidget !== undefined) window.turnstile.reset(turnstileWidget);
-        setContactStatus(
-          "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
-          "Message could not be sent. Please retry or contact me on LinkedIn.",
-        );
+        if (error instanceof DOMException && error.name === "AbortError") {
+          setContactStatus(
+            "Le serveur met trop longtemps à répondre. Réessayez ou contactez-moi sur LinkedIn.",
+            "The server took too long to respond. Please retry or contact me on LinkedIn.",
+          );
+        } else {
+          setContactStatus(
+            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
+            "Message could not be sent. Please retry or contact me on LinkedIn.",
+          );
+        }
       }
     });
   }
