@@ -33,7 +33,7 @@ La section « Trois exemples à découvrir » met en avant une publication, une 
 
 La section « Python, à votre rythme » renvoie vers le [site de cours](https://magaboubacrine.github.io/cours-python/) (dépôt `cours-python`). La langue choisie est transmise à ce site via la clé `localStorage` `site-language`.
 
-Le formulaire de contact envoie les messages directement du navigateur à Web3Forms (l’offre gratuite refuse les envois depuis un serveur). La clé d’accès, dans l’attribut `data-access-key` de `index.html`, est publique par conception ; un champ piège limite le spam.
+Le formulaire de contact envoie les messages directement du navigateur à Web3Forms. La clé d’accès, dans l’attribut `data-access-key` de `index.html`, est publique ; hCaptcha et un champ piège limitent le spam. hCaptcha doit être activé dans les paramètres du formulaire Web3Forms. La clé publique du widget est celle fournie par Web3Forms pour son offre gratuite.
 
 Le dossier `worker/` (ancien relais Cloudflare) n’est plus utilisé par le site.
 

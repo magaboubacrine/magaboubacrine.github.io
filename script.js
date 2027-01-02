@@ -72,8 +72,9 @@ const translations = {
   "Message": "Message",
   "Ne pas remplir": "Leave this empty",
   "Envoyer le message": "Send message",
-  "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. Please do not send sensitive information.",
+  "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. hCaptcha vérifie les envois et peut traiter des données techniques. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. hCaptcha checks submissions and may process technical data. Please do not send sensitive information.",
   "Confidentialité Web3Forms": "Web3Forms privacy",
+  "Confidentialité hCaptcha": "hCaptcha privacy",
   "Confidentialité Cloudflare": "Cloudflare privacy",
   "Découvrir mon parcours": "Explore my experience",
   "années en recherche et modélisation": "years in research and modelling",
@@ -407,7 +408,6 @@ const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
 if (contactForm instanceof HTMLFormElement && contactStatus) {
   const submitButton = contactForm.querySelector('button[type="submit"]');
-  // Web3Forms access keys are public; their free plan only accepts browser requests.
   const accessKey = contactForm.dataset.accessKey;
   let contactStatusMessages = {
     fr: contactStatus.textContent,
@@ -428,9 +428,20 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
   if (accessKey && submitButton) {
     contactForm.hidden = false;
     setContactStatus(
-      "Remplissez le formulaire pour m’envoyer un message.",
-      "Fill in the form to send me a message.",
+      "Remplissez le formulaire et complétez la vérification anti-spam.",
+      "Fill in the form and complete the spam check.",
     );
+
+    const captchaScript = document.createElement("script");
+    captchaScript.src = "https://js.hcaptcha.com/1/api.js?recaptchacompat=off";
+    captchaScript.async = true;
+    captchaScript.onerror = () => {
+      setContactStatus(
+        "La vérification anti-spam n’a pas pu être chargée. Contactez-moi sur LinkedIn.",
+        "The spam check could not be loaded. Please contact me on LinkedIn.",
+      );
+    };
+    document.head.append(captchaScript);
 
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -438,6 +449,14 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
         setContactStatus(
           "Vérifiez les champs signalés avant l’envoi.",
           "Please check the highlighted fields before sending.",
+        );
+        return;
+      }
+      const captchaToken = contactForm.querySelector('[name="h-captcha-response"]')?.value;
+      if (!captchaToken) {
+        setContactStatus(
+          "Veuillez compléter la vérification anti-spam avant l’envoi.",
+          "Please complete the spam check before sending.",
         );
         return;
       }
@@ -459,6 +478,7 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
               name: contactForm.querySelector("#contact-name").value,
               email: contactForm.querySelector("#contact-email").value,
               message: contactForm.querySelector("#contact-message").value,
+              "h-captcha-response": captchaToken,
             }),
             signal: controller.signal,
           });
@@ -487,16 +507,14 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
             "Too many messages were sent recently. Please wait and try again.",
           );
         } else {
-          const detail = deliveryStatus
-            ? `${deliveryStatus} – ${error.message}`
-            : error.message;
           setContactStatus(
-            `L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn. (${detail})`,
-            `Message could not be sent. Please retry or contact me on LinkedIn. (${detail})`,
+            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
+            "Message could not be sent. Please retry or contact me on LinkedIn.",
           );
         }
       } finally {
         window.clearTimeout(timeoutId);
+        if (window.hcaptcha) window.hcaptcha.reset();
         submitButton.disabled = false;
       }
     });
