@@ -72,7 +72,7 @@ const translations = {
   "Message": "Message",
   "Ne pas remplir": "Leave this empty",
   "Envoyer le message": "Send message",
-  "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. Cloudflare Turnstile vérifie que les envois ne sont pas automatisés et peut traiter des données techniques. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. Cloudflare Turnstile checks that submissions are not automated and may process technical data. Please do not send sensitive information.",
+  "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. Please do not send sensitive information.",
   "Confidentialité Web3Forms": "Web3Forms privacy",
   "Confidentialité Cloudflare": "Cloudflare privacy",
   "Découvrir mon parcours": "Explore my experience",
@@ -407,11 +407,8 @@ const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
 if (contactForm instanceof HTMLFormElement && contactStatus) {
   const submitButton = contactForm.querySelector('button[type="submit"]');
-  const tokenInput = contactForm.querySelector("#contact-turnstile-token");
-  const workerEndpoint = contactForm.dataset.workerEndpoint;
-  const turnstileSiteKey = contactForm.dataset.turnstileSitekey;
-  let turnstileWidget;
-  let turnstileToken = "";
+  // Web3Forms access keys are public; their free plan only accepts browser requests.
+  const accessKey = contactForm.dataset.accessKey;
   let contactStatusMessages = {
     fr: contactStatus.textContent,
     en: translations[contactStatus.textContent] ?? contactStatus.textContent,
@@ -428,99 +425,15 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
       contactStatusMessages[document.documentElement.lang === "en" ? "en" : "fr"];
   });
 
-  let endpointIsValid = false;
-  try {
-    const parsedEndpoint = new URL(workerEndpoint);
-    endpointIsValid =
-      parsedEndpoint.protocol === "https:" &&
-      !workerEndpoint.includes("SET_WORKER_ENDPOINT") &&
-      !!turnstileSiteKey &&
-      !turnstileSiteKey.includes("SET_TURNSTILE_SITE_KEY");
-  } catch {
-    endpointIsValid = false;
-  }
-
-  if (endpointIsValid && submitButton && tokenInput) {
+  if (accessKey && submitButton) {
+    contactForm.hidden = false;
     setContactStatus(
-      "Chargement de la protection anti-spam…",
-      "Loading spam protection…",
+      "Remplissez le formulaire pour m’envoyer un message.",
+      "Fill in the form to send me a message.",
     );
-    const turnstileScript = document.createElement("script");
-    turnstileScript.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    turnstileScript.async = true;
-    turnstileScript.defer = true;
-    turnstileScript.onload = () => {
-      if (!window.turnstile) {
-        setContactStatus(
-          "La protection anti-spam n’a pas pu être chargée. Contactez-moi sur LinkedIn.",
-          "Spam protection could not be loaded. Please contact me on LinkedIn.",
-        );
-        return;
-      }
-
-      try {
-        turnstileWidget = window.turnstile.render("#contact-turnstile", {
-          sitekey: turnstileSiteKey,
-          action: "contact",
-          callback(token) {
-            turnstileToken = token;
-            tokenInput.value = token;
-            submitButton.disabled = false;
-            setContactStatus(
-              "Vérification anti-spam réussie. Vous pouvez envoyer votre message.",
-              "Spam check passed. You can send your message.",
-            );
-          },
-          "expired-callback"() {
-            turnstileToken = "";
-            tokenInput.value = "";
-            submitButton.disabled = true;
-            setContactStatus(
-              "La vérification a expiré. Veuillez la recommencer.",
-              "Verification expired. Please complete it again.",
-            );
-          },
-          "error-callback"() {
-            turnstileToken = "";
-            tokenInput.value = "";
-            submitButton.disabled = true;
-            setContactStatus(
-              "La vérification a échoué. Réessayez ou contactez-moi sur LinkedIn.",
-              "Verification failed. Please retry or contact me on LinkedIn.",
-            );
-          },
-        });
-        contactForm.hidden = false;
-        setContactStatus(
-          "Veuillez compléter la vérification anti-spam pour envoyer votre message.",
-          "Please complete the spam check to send your message.",
-        );
-      } catch (error) {
-        console.error("Could not initialize Turnstile.", error);
-        setContactStatus(
-          "La protection anti-spam n’a pas pu être initialisée. Contactez-moi sur LinkedIn.",
-          "Spam protection could not be initialized. Please contact me on LinkedIn.",
-        );
-      }
-    };
-    turnstileScript.onerror = () => {
-      setContactStatus(
-        "La protection anti-spam n’a pas pu être chargée. Contactez-moi sur LinkedIn.",
-        "Spam protection could not be loaded. Please contact me on LinkedIn.",
-      );
-    };
-    document.head.append(turnstileScript);
 
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!turnstileToken) {
-        setContactStatus(
-          "Veuillez compléter la vérification anti-spam avant l’envoi.",
-          "Please complete the spam check before sending.",
-        );
-        return;
-      }
       if (!contactForm.reportValidity()) {
         setContactStatus(
           "Vérifiez les champs signalés avant l’envoi.",
@@ -532,96 +445,56 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
       submitButton.disabled = true;
       setContactStatus("Envoi en cours…", "Sending…");
       let deliveryStatus = 0;
-      let deliveryMessage = "";
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 20_000);
       try {
-        const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), 20_000);
-        const response = await fetch(workerEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: contactForm.querySelector("#contact-name").value,
-            email: contactForm.querySelector("#contact-email").value,
-            message: contactForm.querySelector("#contact-message").value,
-            turnstileToken,
-            website: contactForm.querySelector("#contact-website").value,
-          }),
-          signal: controller.signal,
-        });
-        window.clearTimeout(timeoutId);
-        let result = {};
-        try {
-          result = await response.json();
-        } catch {
-          result = {};
-        }
-        deliveryStatus = response.status;
-        deliveryMessage = typeof result.message === "string" ? result.message : "";
-        if (!response.ok || result.success !== true) {
-          throw new Error(deliveryMessage || `Contact request failed (${deliveryStatus}).`);
+        // A filled honeypot means a bot: report success without sending.
+        if (!contactForm.querySelector("#contact-website").value) {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: accessKey,
+              subject: "Message via le portfolio",
+              name: contactForm.querySelector("#contact-name").value,
+              email: contactForm.querySelector("#contact-email").value,
+              message: contactForm.querySelector("#contact-message").value,
+            }),
+            signal: controller.signal,
+          });
+          deliveryStatus = response.status;
+          const result = await response.json();
+          if (!response.ok || result.success !== true) {
+            throw new Error(result.message || `Contact request failed (${deliveryStatus}).`);
+          }
         }
 
         contactForm.reset();
-        turnstileToken = "";
-        window.turnstile.reset(turnstileWidget);
-        submitButton.disabled = true;
         setContactStatus(
           "Votre message a bien été envoyé. Merci.",
           "Your message was sent successfully. Thank you.",
         );
       } catch (error) {
         console.error("Could not send the contact form.", error);
-        turnstileToken = "";
-        tokenInput.value = "";
-        submitButton.disabled = true;
-        if (turnstileWidget !== undefined) window.turnstile.reset(turnstileWidget);
         if (error instanceof DOMException && error.name === "AbortError") {
           setContactStatus(
             "Le serveur met trop longtemps à répondre. Réessayez ou contactez-moi sur LinkedIn.",
             "The server took too long to respond. Please retry or contact me on LinkedIn.",
           );
-        } else {
-          let frenchMessage =
-            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.";
-          let englishMessage =
-            "Message could not be sent. Please retry or contact me on LinkedIn.";
-          if (deliveryStatus === 429) {
-            frenchMessage =
-              "Vous avez envoyé trop de messages récemment. Attendez puis réessayez.";
-            englishMessage =
-              "Too many messages were sent recently. Please wait and try again.";
-          } else if (deliveryStatus === 503) {
-            if (deliveryMessage === "Missing Worker configuration.") {
-              frenchMessage = "La configuration du Worker est incomplète.";
-              englishMessage = "The Worker configuration is incomplete.";
-            } else if (deliveryMessage === "Missing Web3Forms secret.") {
-              frenchMessage = "La clé Web3Forms n’est pas configurée dans le Worker.";
-              englishMessage = "The Web3Forms key is not configured in the Worker.";
-            } else if (deliveryMessage === "Missing Turnstile secret.") {
-              frenchMessage = "Le secret Turnstile n’est pas configuré dans le Worker.";
-              englishMessage = "The Turnstile secret is not configured in the Worker.";
-            } else {
-              frenchMessage =
-                "Le service de messagerie est momentanément indisponible. Réessayez plus tard.";
-              englishMessage =
-                "The messaging service is temporarily unavailable. Please try again later.";
-            }
-          } else if (deliveryStatus === 502) {
-            frenchMessage =
-              "Le service n’a pas pu transmettre le message. Réessayez plus tard.";
-            englishMessage =
-              "The service could not deliver the message. Please try again later.";
-          } else if (deliveryStatus === 400) {
-            frenchMessage =
-              "La vérification ou les informations du formulaire sont invalides.";
-            englishMessage =
-              "The verification or form information is invalid.";
-          }
+        } else if (deliveryStatus === 429) {
           setContactStatus(
-            frenchMessage,
-            englishMessage,
+            "Vous avez envoyé trop de messages récemment. Attendez puis réessayez.",
+            "Too many messages were sent recently. Please wait and try again.",
+          );
+        } else {
+          setContactStatus(
+            "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
+            "Message could not be sent. Please retry or contact me on LinkedIn.",
           );
         }
+      } finally {
+        window.clearTimeout(timeoutId);
+        submitButton.disabled = false;
       }
     });
   }
