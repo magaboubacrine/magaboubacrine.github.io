@@ -33,6 +33,8 @@ La section « Trois exemples à découvrir » met en avant une publication, une 
 
 La section « Python, à votre rythme » renvoie vers le [site de cours](https://magaboubacrine.github.io/cours-python/) (dépôt `cours-python`). La langue choisie est transmise à ce site via la clé `localStorage` `site-language`.
 
+Le formulaire de contact utilise [Web3Forms](https://web3forms.com/). Pour l’activer, [créez une clé](https://web3forms.com/) et remplacez `YOUR_ACCESS_KEY_HERE` dans le champ `access_key` du formulaire de `index.html`. La clé est utilisée côté navigateur et visible dans le code source : limitez son domaine autorisé à `magaboubacrine.github.io` dans les paramètres Web3Forms. Le formulaire inclut un honeypot, une validation HTML, un état accessible pour les retours d’envoi et un lien vers la politique de confidentialité du prestataire. Testez-le après avoir renseigné la clé et autorisé le domaine.
+
 La rubrique « Laboratoire interactif » présente d’abord les chaînes de Markov, puis des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, diffusion d’Ornstein–Uhlenbeck par Euler–Maruyama avec pas réglable, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. La courbe de référence de la diffusion est la moyenne théorique continue, et non une trajectoire exacte. Le couplage en champ moyen réutilise le même bruit pour chaque paire de particules.
 
 Les autres expériences sont regroupées dans des sections dépliables par thème ; refermer une section met ses animations en pause sans les réinitialiser.
