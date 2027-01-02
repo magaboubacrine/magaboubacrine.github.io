@@ -65,15 +65,8 @@ const translations = {
   "Contraintes & quasi-stationnarité": "Constraints & quasi-stationarity",
   "Pour me joindre, envoyez-moi un message sur mon profil LinkedIn.": "To get in touch, send me a message on my LinkedIn profile.",
   "Vous pouvez aussi me joindre sur LinkedIn.": "You can also reach me on LinkedIn.",
-  "Envoyer un message": "Send a message",
-  "Ne pas remplir": "Leave this empty",
-  "Nom": "Name",
-  "Adresse e-mail": "Email address",
-  "Message": "Message",
-  "Envoyer le message": "Send message",
-  "Le formulaire sera actif après sa configuration Web3Forms.": "The form will be available once Web3Forms is configured.",
-  "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. Le service peut aussi traiter des données techniques. Pour une question sur vos données, contactez-moi sur LinkedIn. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. The service may also process technical data. For questions about your data, contact me on LinkedIn. Please do not send sensitive information.",
-  "Politique de confidentialité de Web3Forms": "Web3Forms privacy policy",
+  "Formulaire temporairement suspendu": "Contact form temporarily unavailable",
+  "Le formulaire est suspendu pendant la sécurisation de son service d’envoi. Vous pouvez me contacter via LinkedIn en attendant.": "The form is temporarily unavailable while its delivery service is being secured. You can contact me via LinkedIn in the meantime.",
   "Découvrir mon parcours": "Explore my experience",
   "années en recherche et modélisation": "years in research and modelling",
   "d’enseignement supérieur": "of higher education teaching",
@@ -400,64 +393,6 @@ for (const link of document.querySelectorAll("[data-course-link]")) {
   link.addEventListener("click", shareLanguageWithCourse);
   link.addEventListener("auxclick", shareLanguageWithCourse);
   link.addEventListener("contextmenu", shareLanguageWithCourse);
-}
-
-const contactForm = document.querySelector("#contact-form");
-const contactStatus = document.querySelector("#contact-status");
-if (contactForm instanceof HTMLFormElement && contactStatus) {
-  const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
-  const accessKeyInput = contactForm.elements.namedItem("access_key");
-  const isConfigured =
-    accessKeyInput instanceof HTMLInputElement &&
-    accessKeyInput.value !== "" &&
-    accessKeyInput.value !== "YOUR_ACCESS_KEY_HERE";
-  if (contactSubmitButton) contactSubmitButton.disabled = !isConfigured;
-
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const formData = new FormData(contactForm);
-    const accessKey = formData.get("access_key");
-    const isEnglish = document.documentElement.lang === "en";
-
-    if (typeof accessKey !== "string" || !accessKey || accessKey === "YOUR_ACCESS_KEY_HERE") {
-      contactStatus.textContent = isEnglish
-        ? "The form is not configured yet. Please use LinkedIn for now."
-        : "Le formulaire n’est pas encore configuré. Vous pouvez me joindre sur LinkedIn en attendant.";
-      return;
-    }
-
-    formData.set("subject", isEnglish ? "Message from my portfolio" : "Message via le portfolio");
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    if (submitButton) submitButton.disabled = true;
-    contactStatus.textContent = isEnglish ? "Sending…" : "Envoi en cours…";
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(Object.fromEntries(formData)),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || `Contact form request failed (${response.status}).`);
-      }
-
-      contactForm.reset();
-      contactStatus.textContent = isEnglish
-        ? "Your message has been sent. Thank you."
-        : "Votre message a bien été envoyé. Merci.";
-    } catch (error) {
-      console.error("Could not send the contact form.", error);
-      contactStatus.textContent = isEnglish
-        ? "We could not send your message. Please try again or use LinkedIn."
-        : "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.";
-    } finally {
-      if (submitButton) submitButton.disabled = false;
-    }
-  });
 }
 
 if (languageToggle) {
