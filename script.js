@@ -591,10 +591,21 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
             englishMessage =
               "Too many messages were sent recently. Please wait and try again.";
           } else if (deliveryStatus === 503) {
-            frenchMessage =
-              "Le service de messagerie est momentanément indisponible. Réessayez plus tard.";
-            englishMessage =
-              "The messaging service is temporarily unavailable. Please try again later.";
+            if (deliveryMessage === "Missing Worker configuration.") {
+              frenchMessage = "La configuration du Worker est incomplète.";
+              englishMessage = "The Worker configuration is incomplete.";
+            } else if (deliveryMessage === "Missing Web3Forms secret.") {
+              frenchMessage = "La clé Web3Forms n’est pas configurée dans le Worker.";
+              englishMessage = "The Web3Forms key is not configured in the Worker.";
+            } else if (deliveryMessage === "Missing Turnstile secret.") {
+              frenchMessage = "Le secret Turnstile n’est pas configuré dans le Worker.";
+              englishMessage = "The Turnstile secret is not configured in the Worker.";
+            } else {
+              frenchMessage =
+                "Le service de messagerie est momentanément indisponible. Réessayez plus tard.";
+              englishMessage =
+                "The messaging service is temporarily unavailable. Please try again later.";
+            }
           } else if (deliveryStatus === 502) {
             frenchMessage =
               "Le service n’a pas pu transmettre le message. Réessayez plus tard.";

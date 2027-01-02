@@ -66,7 +66,7 @@ export default {
       jsonResponse(body, status, origin, allowedOrigin);
 
     if (!allowedOrigin || !env.ALLOWED_HOSTNAME) {
-      return respond({ success: false, message: "Service unavailable." }, 503);
+      return respond({ success: false, message: "Missing Worker configuration." }, 503);
     }
 
     if (origin !== allowedOrigin) {
@@ -91,10 +91,13 @@ export default {
     }
 
     if (
-      !env.WEB3FORMS_ACCESS_KEY ||
-      !env.TURNSTILE_SECRET_KEY
+      !env.WEB3FORMS_ACCESS_KEY
     ) {
-      return respond({ success: false, message: "Service unavailable." }, 503);
+      return respond({ success: false, message: "Missing Web3Forms secret." }, 503);
+    }
+
+    if (!env.TURNSTILE_SECRET_KEY) {
+      return respond({ success: false, message: "Missing Turnstile secret." }, 503);
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";

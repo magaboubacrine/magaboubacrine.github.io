@@ -59,6 +59,7 @@ test("fails closed if an upstream secret is not configured", async () => {
     makeEnv({ WEB3FORMS_ACCESS_KEY: "" }),
   );
   assert.equal(response.status, 503);
+  assert.equal((await response.json()).message, "Missing Web3Forms secret.");
 });
 
 test("uses a fallback limiter when the Cloudflare binding is absent", async () => {
