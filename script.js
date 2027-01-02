@@ -24,7 +24,7 @@ const translations = {
   "Docteur en mathématiques appliquées · Ingénieur R&D": "PhD in Applied Mathematics · R&D Engineer",
   "Comprendre le hasard.": "Understanding randomness.",
   "Modéliser le réel.": "Modelling the real world.",
-  "J’associe probabilités, modélisation et simulation numérique pour étudier des systèmes incertains et la convergence d’algorithmes, de la recherche fondamentale à la R&D.": "I combine probability, modelling and numerical simulation to study systems under uncertainty and algorithm convergence, from fundamental research to R&D.",
+  "Chercheur en mathématiques appliquées, je transforme les incertitudes des systèmes complexes en modèles simulables, outils d’analyse et solutions R&D vérifiables.": "As an applied mathematics researcher, I turn uncertainty in complex systems into testable models, analytical tools and verifiable R&D solutions.",
   "Voir mes travaux": "Explore my work",
   "Recherche, simulation, transmission": "Research, simulation, teaching",
   "Trois exemples à découvrir.": "Three examples to explore.",
