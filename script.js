@@ -65,8 +65,16 @@ const translations = {
   "Contraintes & quasi-stationnarité": "Constraints & quasi-stationarity",
   "Pour me joindre, envoyez-moi un message sur mon profil LinkedIn.": "To get in touch, send me a message on my LinkedIn profile.",
   "Vous pouvez aussi me joindre sur LinkedIn.": "You can also reach me on LinkedIn.",
-  "Formulaire temporairement suspendu": "Contact form temporarily unavailable",
-  "Le formulaire est suspendu pendant la sécurisation de son service d’envoi. Vous pouvez me contacter via LinkedIn en attendant.": "The form is temporarily unavailable while its delivery service is being secured. You can contact me via LinkedIn in the meantime.",
+  "Envoyer un message": "Send a message",
+  "Le formulaire sera disponible après le déploiement du service sécurisé. Vous pouvez me contacter sur LinkedIn en attendant.": "The form will be available after the secure service is deployed. You can contact me on LinkedIn in the meantime.",
+  "Nom": "Name",
+  "Adresse e-mail": "Email address",
+  "Message": "Message",
+  "Ne pas remplir": "Leave this empty",
+  "Envoyer le message": "Send message",
+  "Votre nom, votre adresse e-mail et votre message seront transmis à Web3Forms pour traiter votre demande. Je les utiliserai uniquement pour vous répondre. Cloudflare Turnstile vérifie que les envois ne sont pas automatisés et peut traiter des données techniques. N’envoyez pas d’informations sensibles.": "Your name, email address and message will be sent to Web3Forms to process your request. I will use them only to respond to you. Cloudflare Turnstile checks that submissions are not automated and may process technical data. Please do not send sensitive information.",
+  "Confidentialité Web3Forms": "Web3Forms privacy",
+  "Confidentialité Cloudflare": "Cloudflare privacy",
   "Découvrir mon parcours": "Explore my experience",
   "années en recherche et modélisation": "years in research and modelling",
   "d’enseignement supérieur": "of higher education teaching",
@@ -393,6 +401,161 @@ for (const link of document.querySelectorAll("[data-course-link]")) {
   link.addEventListener("click", shareLanguageWithCourse);
   link.addEventListener("auxclick", shareLanguageWithCourse);
   link.addEventListener("contextmenu", shareLanguageWithCourse);
+}
+
+const contactForm = document.querySelector("#contact-form");
+const contactStatus = document.querySelector("#contact-status");
+if (contactForm instanceof HTMLFormElement && contactStatus) {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const tokenInput = contactForm.querySelector("#contact-turnstile-token");
+  const workerEndpoint = contactForm.dataset.workerEndpoint;
+  const turnstileSiteKey = contactForm.dataset.turnstileSitekey;
+  let turnstileWidget;
+  let turnstileToken = "";
+  let contactStatusMessages = {
+    fr: contactStatus.textContent,
+    en: translations[contactStatus.textContent] ?? contactStatus.textContent,
+  };
+
+  function setContactStatus(french, english) {
+    contactStatusMessages = { fr: french, en: english };
+    contactStatus.textContent =
+      document.documentElement.lang === "en" ? english : french;
+  }
+
+  window.addEventListener("portfolio-languagechange", () => {
+    contactStatus.textContent =
+      contactStatusMessages[document.documentElement.lang === "en" ? "en" : "fr"];
+  });
+
+  let endpointIsValid = false;
+  try {
+    const parsedEndpoint = new URL(workerEndpoint);
+    endpointIsValid =
+      parsedEndpoint.protocol === "https:" &&
+      !workerEndpoint.includes("SET_WORKER_ENDPOINT") &&
+      !!turnstileSiteKey &&
+      !turnstileSiteKey.includes("SET_TURNSTILE_SITE_KEY");
+  } catch {
+    endpointIsValid = false;
+  }
+
+  if (endpointIsValid && submitButton && tokenInput) {
+    setContactStatus(
+      "Chargement de la protection anti-spam…",
+      "Loading spam protection…",
+    );
+    const turnstileScript = document.createElement("script");
+    turnstileScript.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    turnstileScript.async = true;
+    turnstileScript.defer = true;
+    turnstileScript.onload = () => {
+      if (!window.turnstile) {
+        setContactStatus(
+          "La protection anti-spam n’a pas pu être chargée. Contactez-moi sur LinkedIn.",
+          "Spam protection could not be loaded. Please contact me on LinkedIn.",
+        );
+        return;
+      }
+
+      try {
+        turnstileWidget = window.turnstile.render("#contact-turnstile", {
+          sitekey: turnstileSiteKey,
+          action: "contact",
+          callback(token) {
+            turnstileToken = token;
+            tokenInput.value = token;
+            submitButton.disabled = false;
+            setContactStatus(
+              "Vérification anti-spam réussie. Vous pouvez envoyer votre message.",
+              "Spam check passed. You can send your message.",
+            );
+          },
+          "expired-callback"() {
+            turnstileToken = "";
+            tokenInput.value = "";
+            submitButton.disabled = true;
+            setContactStatus(
+              "La vérification a expiré. Veuillez la recommencer.",
+              "Verification expired. Please complete it again.",
+            );
+          },
+          "error-callback"() {
+            turnstileToken = "";
+            tokenInput.value = "";
+            submitButton.disabled = true;
+            setContactStatus(
+              "La vérification a échoué. Réessayez ou contactez-moi sur LinkedIn.",
+              "Verification failed. Please retry or contact me on LinkedIn.",
+            );
+          },
+        });
+        contactForm.hidden = false;
+        setContactStatus(
+          "Veuillez compléter la vérification anti-spam pour envoyer votre message.",
+          "Please complete the spam check to send your message.",
+        );
+      } catch (error) {
+        console.error("Could not initialize Turnstile.", error);
+        setContactStatus(
+          "La protection anti-spam n’a pas pu être initialisée. Contactez-moi sur LinkedIn.",
+          "Spam protection could not be initialized. Please contact me on LinkedIn.",
+        );
+      }
+    };
+    turnstileScript.onerror = () => {
+      setContactStatus(
+        "La protection anti-spam n’a pas pu être chargée. Contactez-moi sur LinkedIn.",
+        "Spam protection could not be loaded. Please contact me on LinkedIn.",
+      );
+    };
+    document.head.append(turnstileScript);
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!turnstileToken || !contactForm.reportValidity()) return;
+
+      submitButton.disabled = true;
+      setContactStatus("Envoi en cours…", "Sending…");
+      try {
+        const response = await fetch(workerEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: contactForm.querySelector("#contact-name").value,
+            email: contactForm.querySelector("#contact-email").value,
+            message: contactForm.querySelector("#contact-message").value,
+            turnstileToken,
+            website: contactForm.querySelector("#contact-website").value,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+          throw new Error(`Contact request failed (${response.status}).`);
+        }
+
+        contactForm.reset();
+        turnstileToken = "";
+        window.turnstile.reset(turnstileWidget);
+        submitButton.disabled = true;
+        setContactStatus(
+          "Votre message a bien été envoyé. Merci.",
+          "Your message was sent successfully. Thank you.",
+        );
+      } catch (error) {
+        console.error("Could not send the contact form.", error);
+        turnstileToken = "";
+        tokenInput.value = "";
+        submitButton.disabled = true;
+        if (turnstileWidget !== undefined) window.turnstile.reset(turnstileWidget);
+        setContactStatus(
+          "L’envoi a échoué. Réessayez ou contactez-moi sur LinkedIn.",
+          "Message could not be sent. Please retry or contact me on LinkedIn.",
+        );
+      }
+    });
+  }
 }
 
 if (languageToggle) {

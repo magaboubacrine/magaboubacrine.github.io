@@ -33,7 +33,24 @@ La section « Trois exemples à découvrir » met en avant une publication, une 
 
 La section « Python, à votre rythme » renvoie vers le [site de cours](https://magaboubacrine.github.io/cours-python/) (dépôt `cours-python`). La langue choisie est transmise à ce site via la clé `localStorage` `site-language`.
 
-Le formulaire Web3Forms est temporairement suspendu. La clé précédente a été exposée dans le code public : révoquez-la dans le tableau de bord Web3Forms avant de configurer un nouveau mode de contact. La restriction par domaine est une option Pro selon les paramètres affichés dans le compte ; ne considérez pas cette clé comme restreinte.
+Le formulaire de contact est prêt à utiliser un Worker Cloudflare sans publier la clé Web3Forms. La clé précédente a été exposée dans le code et l’historique public : révoquez-la dans le tableau de bord Web3Forms, puis créez une nouvelle clé. La restriction Web3Forms par domaine est une option Pro selon les paramètres affichés dans le compte ; le Worker garde la nouvelle clé côté serveur.
+
+### Déployer le relais sécurisé du formulaire
+
+1. Dans Cloudflare, créez un widget Turnstile gratuit pour `magaboubacrine.github.io`, puis gardez sa clé secrète pour le Worker. La clé du site est publique et sera configurée dans le formulaire.
+2. Dans `worker/`, connectez Wrangler à votre compte avec `npx wrangler login`. Ajoutez les secrets sans les mettre dans un fichier ou dans Git :
+
+   ```sh
+   npx wrangler secret put WEB3FORMS_ACCESS_KEY
+   npx wrangler secret put TURNSTILE_SECRET_KEY
+   npx wrangler deploy
+   ```
+
+   Saisissez la nouvelle clé Web3Forms et la clé secrète Turnstile dans les invites Wrangler. `worker/wrangler.toml` configure une limite de 5 requêtes par minute et par adresse IP (compteurs locaux à chaque centre Cloudflare, donc non globaux).
+3. Remplacez `SET_WORKER_ENDPOINT` et `SET_TURNSTILE_SITE_KEY` dans `index.html` par l’URL `workers.dev` déployée et la clé publique du widget Turnstile. Le formulaire restera masqué tant que ces deux valeurs sont des placeholders. Publiez ensuite le site Pages.
+4. Testez un envoi réel, puis révoquez toute ancienne clé exposée. La validation Turnstile est vérifiée par le Worker avant de contacter Web3Forms.
+
+Les contrôles du Worker se testent avec `node --test worker/test/contact-worker.test.mjs`. Les variables secrètes sont liées au Worker, jamais au site statique. Ne partagez ni votre nouvelle clé Web3Forms, ni le secret Turnstile ; vous pouvez les saisir directement dans Wrangler.
 
 La rubrique « Laboratoire interactif » présente d’abord les chaînes de Markov, puis des simulations pédagogiques lancées à la demande : optimisation fictive de la chaîne du froid, mouvement brownien, diffusion d’Ornstein–Uhlenbeck par Euler–Maruyama avec pas réglable, particules de Langevin en champ moyen, couplage illustrant la propagation du chaos et convergence empirique vers l’équilibre. La courbe de référence de la diffusion est la moyenne théorique continue, et non une trajectoire exacte. Le couplage en champ moyen réutilise le même bruit pour chaque paire de particules.
 

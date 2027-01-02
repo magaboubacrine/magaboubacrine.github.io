@@ -1,0 +1,16 @@
+name = "portfolio-contact"
+main = "src/index.mjs"
+compatibility_date = "2027-01-02"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://magaboubacrine.github.io"
+ALLOWED_HOSTNAME = "magaboubacrine.github.io"
+
+[[ratelimits]]
+name = "CONTACT_RATE_LIMITER"
+namespace_id = "2027010201"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
