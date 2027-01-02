@@ -514,7 +514,20 @@ if (contactForm instanceof HTMLFormElement && contactStatus) {
 
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!turnstileToken || !contactForm.reportValidity()) return;
+      if (!turnstileToken) {
+        setContactStatus(
+          "Veuillez compléter la vérification anti-spam avant l’envoi.",
+          "Please complete the spam check before sending.",
+        );
+        return;
+      }
+      if (!contactForm.reportValidity()) {
+        setContactStatus(
+          "Vérifiez les champs signalés avant l’envoi.",
+          "Please check the highlighted fields before sending.",
+        );
+        return;
+      }
 
       submitButton.disabled = true;
       setContactStatus("Envoi en cours…", "Sending…");
